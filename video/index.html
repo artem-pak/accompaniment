@@ -40,7 +40,31 @@
   h2{margin-top:14px;font-size:clamp(28px,5vw,40px);line-height:1.08;font-weight:600;letter-spacing:-.045em}
 
   .player{margin-top:20px;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
-  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .player .wistia_embed{position:absolute;inset:0;width:100%;height:100%}
+
+  /* Главы: всегда видно три строки, список сам едет за видео */
+  .chapters{--row:72px;margin-top:12px;list-style:none;height:calc(var(--row)*3 + 2px);overflow-y:auto;position:relative;border:1px solid var(--line);border-radius:18px;background:#f6f6f7;scrollbar-width:none;scroll-snap-type:y proximity}
+  .chapters::-webkit-scrollbar{display:none}
+  .chapters li{height:var(--row);scroll-snap-align:start}
+  .chapters li+li{border-top:1px solid var(--line)}
+  .ch{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;height:100%;padding:0 14px;border:0;background:transparent;font:inherit;color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s,transform .18s cubic-bezier(.2,.8,.2,1)}
+  .ch:hover{background:#fff}
+  .ch:active{transform:scale(.965)}
+  .ch:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+  .ch time{flex:none;min-width:56px;padding:9px 0;border-radius:12px;background:#ffe9ec;color:var(--accent-ink);font-size:15px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;transition:color .25s,box-shadow .25s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+  .ch:active time{transform:scale(.9)}
+  .ch .name{flex:1;font-size:15px;line-height:1.28;font-weight:500;letter-spacing:-.01em}
+  .ch .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--accent);opacity:0;transform:scale(0);transition:opacity .25s,transform .35s cubic-bezier(.3,1.8,.5,1)}
+  .ch .fill{position:absolute;inset:0;z-index:-1;background:#ffe3e6;transform-origin:left;transform:scaleX(0);transition:transform .3s linear}
+  .ch .fill::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--grad)}
+  .ch[aria-current]{background:#fff}
+  .ch[aria-current] time{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(255,59,59,.35)}
+  .ch[aria-current] .name{font-weight:700}
+  .ch[aria-current] .dot{opacity:1;transform:scale(1)}
+  .ch:not([aria-current]) .fill{display:none}
+  .ripple{position:absolute;z-index:-1;border-radius:50%;background:rgba(255,59,59,.22);pointer-events:none;transform:scale(0);animation:ripple .55s ease-out forwards}
+  @keyframes ripple{to{transform:scale(1);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.ch,.ch time,.ch .dot,.ch .fill{transition:none}.ripple{display:none}}
 
   .to-step2{margin-top:14px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--bg);text-decoration:none}
   .to-step2 svg{flex:none;width:40px;height:40px;padding:10px;border-radius:50%;background:var(--grad);fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -108,8 +132,9 @@
     <span class="step-label"><i>1</i> Шаг 1</span>
     <h2>Посмотри видео</h2>
     <div class="player">
-      <iframe src="https://fast.wistia.net/embed/iframe/y28eklsje0?playerColor=ff3b3b" title="Видео Артёма Пак о продюсировании экспертов" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      <div class="wistia_embed wistia_async_y28eklsje0 playerColor=ff3b3b videoFoam=false" role="region" aria-label="Видео Артёма Пак о продюсировании экспертов"></div>
     </div>
+    <ol class="chapters" aria-label="Главы видео"></ol>
     <a class="to-step2" href="#step2">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
       <span><b>Посмотрел видео?</b><span>Следующий шаг: запишись на&nbsp;бесплатный разбор.</span></span>
@@ -175,5 +200,77 @@
     <p>© 2026</p>
   </div>
 </footer>
+<script src="https://fast.wistia.com/embed/medias/y28eklsje0.jsonp" async></script>
+<script src="https://fast.wistia.com/assets/external/E-v1.js" async></script>
+<script>
+(function(){
+  var chapters = [
+    ['00:00','Почему именно продюсирование экспертов?'],
+    ['00:35','Как я сделал 15 млн ₽ и какую жизнь дает продюсирование?'],
+    ['01:51','Сколько можно зарабатывать на продюсировании?'],
+    ['02:21','Что такое продюсирование и чем занимается продюсер?'],
+    ['03:52','С какими нишами работать?'],
+    ['04:54','Как продюсер делает деньги в проекте?'],
+    ['09:14','Как я закрываю задачи с помощью 9 ИИ-агентов?'],
+    ['11:59','Доля от прибыли: сколько получает продюсер?'],
+    ['13:00','Кейс ученика Коли: как выйти на 150.000₽ за 1–2 месяца?'],
+    ['15:13','Главное отличие от фриланса'],
+    ['16:35','Как ИИ-агент находит мне проекты?'],
+    ['19:14','План выхода на 150.000₽ по шагам'],
+    ['20:36','Какие есть два пути освоить продюсирование?'],
+    ['23:38','Результаты моих учеников на сопровождении'],
+    ['23:48','Бесплатный разбор: что получишь и как записаться']
+  ].map(function(c){ var p = c[0].split(':'); return {at: p[0]*60 + +p[1], title: c[1]}; });
+
+  var list = document.querySelector('.chapters');
+  var video = null, pending = null, current = -1;
+
+  var buttons = chapters.map(function(c){
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'ch';
+    b.innerHTML = '<span class="fill"></span><time></time><span class="name"></span><span class="dot"></span>';
+    b.querySelector('time').textContent = Math.floor(c.at/60) + ':' + ('0' + c.at%60).slice(-2);
+    b.querySelector('.name').textContent = c.title;
+    li.appendChild(b); list.appendChild(li);
+
+    b.addEventListener('pointerdown', function(e){
+      var r = b.getBoundingClientRect(), d = r.width * 2, dot = document.createElement('span');
+      dot.className = 'ripple';
+      dot.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d/2) + 'px;top:' + (e.clientY - r.top - d/2) + 'px';
+      b.appendChild(dot);
+      setTimeout(function(){ dot.remove(); }, 600);
+    });
+    b.addEventListener('click', function(){
+      show(c.at);
+      if (video) { video.time(c.at); video.play(); } else { pending = c.at; }
+    });
+    return b;
+  });
+
+  function show(t){
+    var i = 0;
+    while (i < chapters.length - 1 && t >= chapters[i+1].at - .25) i++;
+    if (i !== current) {
+      if (current > -1) buttons[current].removeAttribute('aria-current');
+      buttons[i].setAttribute('aria-current', 'true');
+      current = i;
+      list.scrollTo({top: buttons[i].parentNode.offsetTop, behavior: 'smooth'});
+    }
+    var end = i < chapters.length - 1 ? chapters[i+1].at : (video && video.duration()) || chapters[i].at + 60;
+    var done = Math.min(1, Math.max(0, (t - chapters[i].at) / (end - chapters[i].at)));
+    buttons[i].querySelector('.fill').style.transform = 'scaleX(' + done + ')';
+  }
+  show(0);
+
+  window._wq = window._wq || [];
+  window._wq.push({id: 'y28eklsje0', onReady: function(v){
+    video = v;
+    v.bind('timechange', show);
+    v.bind('seek', show);
+    if (pending !== null) { v.time(pending); v.play(); pending = null; }
+  }});
+})();
+</script>
 </body>
 </html>
