@@ -42,10 +42,9 @@
   .player{margin-top:20px;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
   .player .wistia_embed{position:absolute;inset:0;width:100%;height:100%}
 
-  /* Главы: всегда видно три строки, список сам едет за видео */
-  .chapters{--row:72px;margin-top:12px;list-style:none;height:calc(var(--row)*3 + 2px);overflow-y:auto;position:relative;border:1px solid var(--line);border-radius:18px;background:#f6f6f7;scrollbar-width:none;scroll-snap-type:y proximity}
-  .chapters::-webkit-scrollbar{display:none}
-  .chapters li{height:var(--row);scroll-snap-align:start}
+  /* Главы: три строки, текущая всегда первая. Пролистать список нельзя */
+  .chapters{--row:72px;margin-top:12px;list-style:none;height:calc(var(--row)*var(--rows,3) + 2px);transition:height .45s cubic-bezier(.3,.8,.2,1);overflow:hidden;overflow:clip;border:1px solid var(--line);border-radius:18px;background:#f6f6f7;user-select:none;-webkit-user-select:none}
+  .chapters li{height:var(--row);transform:translateY(calc(var(--row)*var(--i,0)*-1));transition:transform .45s cubic-bezier(.3,.8,.2,1)}
   .chapters li+li{border-top:1px solid var(--line)}
   .ch{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;height:100%;padding:0 14px;border:0;background:transparent;font:inherit;color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s,transform .18s cubic-bezier(.2,.8,.2,1)}
   .ch:hover{background:#fff}
@@ -64,7 +63,7 @@
   .ch:not([aria-current]) .fill{display:none}
   .ripple{position:absolute;z-index:-1;border-radius:50%;background:rgba(255,59,59,.22);pointer-events:none;transform:scale(0);animation:ripple .55s ease-out forwards}
   @keyframes ripple{to{transform:scale(1);opacity:0}}
-  @media (prefers-reduced-motion:reduce){.ch,.ch time,.ch .dot,.ch .fill{transition:none}.ripple{display:none}}
+  @media (prefers-reduced-motion:reduce){.chapters,.chapters li,.ch,.ch time,.ch .dot,.ch .fill{transition:none}.ripple{display:none}}
 
   .to-step2{margin-top:14px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--bg);text-decoration:none}
   .to-step2 svg{flex:none;width:40px;height:40px;padding:10px;border-radius:50%;background:var(--grad);fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -212,7 +211,7 @@
     ['03:52','С какими нишами работать?'],
     ['04:54','Как продюсер делает деньги в проекте?'],
     ['09:14','Как я закрываю задачи с помощью 9 ИИ-агентов?'],
-    ['11:59','Доля от прибыли: сколько получает продюсер?'],
+    ['11:59','Как и сколько денег получает продюсер?'],
     ['13:00','Кейс ученика Коли: как выйти на 150.000₽ за 1–2 месяца?'],
     ['15:13','Главное отличие от фриланса'],
     ['16:35','Как ИИ-агент находит мне проекты?'],
@@ -255,7 +254,10 @@
       if (current > -1) buttons[current].removeAttribute('aria-current');
       buttons[i].setAttribute('aria-current', 'true');
       current = i;
-      list.scrollTo({top: buttons[i].parentNode.offsetTop, behavior: 'smooth'});
+      list.style.setProperty('--i', i);
+      list.style.setProperty('--rows', Math.min(3, chapters.length - i)); // в самом конце без пустых строк
+      // Нажать можно только на то, что видно: текущую главу и две под ней
+      buttons.forEach(function(b, n){ b.disabled = n < i || n > i + 2; });
     }
     var end = i < chapters.length - 1 ? chapters[i+1].at : (video && video.duration()) || chapters[i].at + 60;
     var done = Math.min(1, Math.max(0, (t - chapters[i].at) / (end - chapters[i].at)));
