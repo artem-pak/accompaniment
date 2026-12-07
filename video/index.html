@@ -34,7 +34,7 @@
   .subtitle{margin-top:16px;font-size:clamp(17px,2.6vw,21px);line-height:1.4;color:rgba(255,255,255,.72)}
 
   main{display:grid;gap:12px;margin-top:12px}
-  .step{background:var(--card);border-radius:28px;padding:26px 20px;scroll-margin-top:12px}
+  .step{background:var(--card);border-radius:28px;padding:26px 20px;scroll-margin-top:12px;container-type:inline-size}
   .step-label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   .step-label i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;font-style:normal;font-size:15px;letter-spacing:0}
   h2{margin-top:14px;font-size:clamp(28px,5vw,40px);line-height:1.08;font-weight:600;letter-spacing:-.045em}
@@ -49,8 +49,8 @@
 
   .sub{margin-top:14px;font-size:18px;color:var(--text)}
   .sub b{color:var(--ink);font-weight:600}
-  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;list-style:none}
-  .tags li{padding:9px 15px;border-radius:999px;background:#0b0b0b;color:#fff;font-size:15px;font-weight:600}
+  .tags{margin-top:16px;display:flex;flex-wrap:nowrap;gap:.45em;list-style:none;font-size:min(15px,3.7cqw)}
+  .tags li{padding:.6em .75em;border-radius:999px;background:#0b0b0b;color:#fff;font-weight:600;white-space:nowrap}
 
   .next{margin-top:26px}
   h3{font-size:23px;font-weight:600;letter-spacing:-.035em}
