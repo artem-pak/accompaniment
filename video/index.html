@@ -42,6 +42,13 @@
   .player{margin-top:20px;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
   .player .wistia_embed{position:absolute;inset:0;width:100%;height:100%}
 
+  .speed{margin-top:12px;display:flex;align-items:center;gap:8px}
+  .speed>span{margin-right:auto;font-size:15px;color:var(--muted)}
+  .speed button{min-width:60px;padding:10px 12px;border:0;border-radius:999px;background:var(--bg);font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+  .speed button:active{transform:scale(.92)}
+  .speed button[aria-pressed="true"]{background:var(--grad);color:#fff}
+  .speed button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
   /* Главы: видно три, текущая по центру (в самом начале и конце — с краю). Пролистать список нельзя */
   .chapters{--row:72px;margin-top:12px;list-style:none;height:calc(var(--row)*3 + 2px);overflow:hidden;overflow:clip;border:1px solid var(--line);border-radius:18px;background:#f6f6f7;user-select:none;-webkit-user-select:none}
   .chapters li{height:var(--row);transform:translateY(calc(var(--row)*var(--i,0)*-1));transition:transform .45s cubic-bezier(.3,.8,.2,1)}
@@ -136,6 +143,12 @@
     <h2>Посмотри видео</h2>
     <div class="player">
       <div class="wistia_embed wistia_async_y28eklsje0 playerColor=ff3b3b videoFoam=false" role="region" aria-label="Видео Артёма Пак о продюсировании экспертов"></div>
+    </div>
+    <div class="speed" role="group" aria-label="Скорость видео">
+      <span>Скорость</span>
+      <button type="button" data-rate="1" aria-pressed="true">x1</button>
+      <button type="button" data-rate="1.5" aria-pressed="false">x1.5</button>
+      <button type="button" data-rate="2" aria-pressed="false">x2</button>
     </div>
     <ol class="chapters" aria-label="Главы видео"></ol>
     <a class="to-step2" href="#step2">
@@ -271,11 +284,26 @@
   }
   show(0);
 
+  var rate = 1;
+  var speeds = [].slice.call(document.querySelectorAll('.speed button'));
+  function markSpeed(r){
+    rate = r;
+    speeds.forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.rate === r)); });
+  }
+  speeds.forEach(function(b){
+    b.addEventListener('click', function(){
+      markSpeed(+b.dataset.rate);
+      if (video) video.playbackRate(rate);
+    });
+  });
+
   window._wq = window._wq || [];
   window._wq.push({id: 'y28eklsje0', onReady: function(v){
     video = v;
     v.bind('timechange', show);
     v.bind('seek', show);
+    v.playbackRate(rate); // могли выбрать скорость, пока плеер грузился
+    v.bind('playbackratechange', markSpeed); // скорость поменяли в меню самого плеера
     if (pending !== null) { v.time(pending); v.play(); pending = null; }
   }});
 })();
