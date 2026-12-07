@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Разбор: как с нуля стать продюсером экспертов — Артём Пак</title>
+<meta name="description" content="Шаг 1: посмотри видео. Шаг 2: запишись на бесплатный разбор.">
+<!-- Страница для тех, кто пришёл по ссылке из Telegram. В поиске она не нужна. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Разбор: как с нуля стать продюсером экспертов — Артём Пак">
+<meta property="og:description" content="Шаг 1: посмотри видео. Шаг 2: запишись на бесплатный разбор.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#efefef;--card:#fff;--ink:#0b0b0b;--text:#4a4a4a;--muted:#666;--line:#e2e2e2;--accent:#ff3b3b;--accent-ink:#e0182d;
+    --grad:linear-gradient(90deg,#ff2e7a 0%,#ff3b3b 50%,#ff7a2e 100%)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg);scroll-behavior:smooth}
+  body{font-family:"Inter Tight",system-ui,-apple-system,sans-serif;color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1,h2,h3{text-wrap:balance}
+  p,li{text-wrap:pretty}
+
+  .hero{background:#000;color:#fff;border-radius:0 0 32px 32px;padding:28px 0 38px}
+  .hero .wrap{padding:0 20px}
+  .kicker{font-size:16px;color:rgba(255,255,255,.65)}
+  .kicker b{color:#fff;font-weight:600}
+  h1{margin-top:18px;font-size:clamp(30px,6.4vw,50px);line-height:1.08;font-weight:600;letter-spacing:-.045em}
+  h1 .grad-text{white-space:nowrap}
+
+  main{display:grid;gap:12px;margin-top:12px}
+  .step{background:var(--card);border-radius:28px;padding:26px 20px;scroll-margin-top:12px}
+  .step-label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .step-label i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;font-style:normal;font-size:15px;letter-spacing:0}
+  h2{margin-top:14px;font-size:clamp(28px,5vw,40px);line-height:1.08;font-weight:600;letter-spacing:-.045em}
+
+  .player{margin-top:20px;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+  .to-step2{margin-top:14px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--bg);text-decoration:none}
+  .to-step2 svg{flex:none;width:40px;height:40px;padding:10px;border-radius:50%;background:var(--grad);fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .to-step2 b{display:block;font-size:17px;font-weight:600}
+  .to-step2 span span{display:block;font-size:15px;color:var(--text)}
+
+  .sub{margin-top:14px;font-size:18px;color:var(--text)}
+  .sub b{color:var(--ink);font-weight:600}
+  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+  .tags li{padding:9px 15px;border-radius:999px;background:#0b0b0b;color:#fff;font-size:15px;font-weight:600}
+
+  .next{margin-top:26px}
+  h3{font-size:23px;font-weight:600;letter-spacing:-.035em}
+  .next ol{margin-top:14px;list-style:none;counter-reset:n;display:grid;gap:0}
+  .next ol>li{counter-increment:n;position:relative;padding:0 0 18px 46px}
+  .next ol>li::before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:700;font-size:15px}
+  .next ol>li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--line)}
+  .next ol>li>b{display:block;padding-top:4px;font-size:18px;font-weight:600;letter-spacing:-.015em}
+  .next ol>li>span{display:block;margin-top:2px;font-size:16px;color:var(--text)}
+  .checks{margin-top:12px;list-style:none;display:grid;gap:10px}
+  .checks li{position:relative;padding-left:30px;font-size:16px;color:var(--text)}
+  .checks li::before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;
+    background:var(--grad) center/cover}
+  .checks li::after{content:"";position:absolute;left:7px;top:5px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .checks b{color:var(--ink);font-weight:600}
+
+  .cta{margin-top:8px}
+  .btn{display:block;text-align:center;text-decoration:none;color:#fff;background:var(--grad);border-radius:20px;padding:22px 18px;font-size:17px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance;transition:filter .15s,transform .15s}
+  .btn:hover{filter:brightness(1.05)} .btn:active{transform:scale(.99)}
+  .btn:focus-visible,.to-step2:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .cta-note{margin-top:12px;text-align:center;font-size:14px;color:var(--muted)}
+  .cta-note a{color:var(--ink);font-weight:600}
+
+  .author{background:var(--card);border-radius:28px;padding:20px;display:flex;align-items:center;gap:16px}
+  .ava{flex:none;width:84px;height:84px;border-radius:50%;background:#000 url("../artem-hero.webp") no-repeat;background-size:230%;background-position:54% 9%}
+  .author span{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .author b{display:block;margin-top:3px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+  .author em{display:block;font-style:normal;font-size:15px;color:var(--text)}
+
+  footer{margin-top:36px;background:#000;color:#fff;padding:36px 0 44px;border-radius:32px 32px 0 0}
+  footer .wrap{padding:0 20px;display:grid;gap:8px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.55)}
+  footer a{text-decoration:underline;text-underline-offset:3px}
+  footer a:hover{color:#fff}
+
+  @media (min-width:640px){
+    .wrap{padding:0 20px}
+    .hero{padding:44px 0 52px}
+    .step{padding:36px 36px}
+    .author{padding:24px 36px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker"><b>Артём Пак</b> | Продюсер экспертов</p>
+    <h1>Разбор: как с&nbsp;нуля стать продюсером экспертов и&nbsp;зарабатывать <span class="grad-text">от&nbsp;150.000₽</span>. Даже если у&nbsp;тебя нет опыта, кейсов и&nbsp;времени</h1>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="step" id="step1">
+    <span class="step-label"><i>1</i> Шаг 1</span>
+    <h2>Посмотри видео</h2>
+    <div class="player">
+      <iframe src="https://fast.wistia.net/embed/iframe/y28eklsje0?playerColor=ff3b3b" title="Видео Артёма Пак о продюсировании экспертов" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <a class="to-step2" href="#step2">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
+      <span><b>Посмотрел видео?</b><span>Следующий шаг: запишись на&nbsp;бесплатный разбор.</span></span>
+    </a>
+  </section>
+
+  <section class="step" id="step2">
+    <span class="step-label"><i>2</i> Шаг 2</span>
+    <h2>Запишись на&nbsp;<span class="grad-text">бесплатный разбор</span></h2>
+    <p class="sub">Это тот самый разбор, о&nbsp;котором я&nbsp;говорю в&nbsp;конце видео. За&nbsp;40&nbsp;минут в&nbsp;Zoom разберём твою ситуацию, и&nbsp;ты&nbsp;поймёшь, <b>с&nbsp;чего начать именно тебе, чтобы начать зарабатывать от&nbsp;150.000₽ в&nbsp;месяц на&nbsp;продюсировании.</b></p>
+    <ul class="tags" aria-label="Формат разбора">
+      <li>Бесплатно</li>
+      <li>40&nbsp;минут в&nbsp;Zoom</li>
+      <li>10&nbsp;мест в&nbsp;месяц</li>
+    </ul>
+
+    <div class="next">
+      <h3>Как всё пройдёт?</h3>
+      <ol>
+        <li>
+          <b>Нажимаешь на&nbsp;кнопку</b>
+          <span>Попадаешь ко&nbsp;мне в&nbsp;личку в&nbsp;Telegram.</span>
+        </li>
+        <li>
+          <b>Пишешь слово «Разбор»</b>
+          <span>Знакомимся и&nbsp;выбираем удобное время для&nbsp;созвона.</span>
+        </li>
+        <li>
+          <b>Созваниваемся в&nbsp;Zoom</b>
+          <span>На&nbsp;разборе ты&nbsp;получишь:</span>
+          <ul class="checks">
+            <li><b>разбор своей ситуации:</b> с&nbsp;чего начать и&nbsp;что делать;</li>
+            <li><b>ответы на&nbsp;любые вопросы</b> про&nbsp;продюсирование;</li>
+            <li><b>понимание, подходит ли&nbsp;тебе</b> продюсирование;</li>
+            <li><b>личный план выхода на&nbsp;150.000₽,</b> который можно применить со&nbsp;мной или&nbsp;самому;</li>
+            <li><b>возможность занять одно из&nbsp;10&nbsp;мест на&nbsp;Сопровождении</b> на&nbsp;самых выгодных условиях.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="cta">
+      <a class="btn" href="https://t.me/andzen200?text=%D0%A0%D0%B0%D0%B7%D0%B1%D0%BE%D1%80" rel="noopener">Записаться на&nbsp;бесплатный разбор</a>
+      <p class="cta-note">Кнопка не&nbsp;сработала? Напиши мне в&nbsp;Telegram <a href="https://t.me/andzen200" rel="noopener">@andzen200</a> слово «Разбор».</p>
+    </div>
+  </section>
+
+  <section class="author" aria-label="Автор">
+    <div class="ava" role="img" aria-label="Артём Пак"></div>
+    <div>
+      <span>Автор видео</span>
+      <b>Артём Пак</b>
+      <em>Продюсер экспертов</em>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Результаты и&nbsp;сроки у&nbsp;каждого свои и&nbsp;зависят от&nbsp;твоих действий. Суммы дохода на&nbsp;странице&nbsp;— примеры и&nbsp;ориентир, а&nbsp;не&nbsp;гарантия заработка.</p>
+    <p>Услуги оказывает ИП&nbsp;Нижевясова Анна Станиславовна · ИНН 690503942107 · ОГРНИП 321695200039136 · <a href="mailto:mg.ananizh@gmail.com">mg.ananizh@gmail.com</a></p>
+    <p><a href="../docs/offer.html">Договор-оферта</a> · <a href="../docs/offer-prilozhenie.html">Приложение №&nbsp;1 к&nbsp;оферте</a> · <a href="../docs/privacy.html">Политика обработки персональных данных</a> · <a href="../docs/terms.html">Пользовательское соглашение</a> · <a href="../docs/consent.html">Согласие на&nbsp;обработку данных</a> · <a href="../docs/consent-ads.html">Согласие на&nbsp;рассылки</a></p>
+    <p>© 2026</p>
+  </div>
+</footer>
+</body>
+</html>
