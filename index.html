@@ -464,6 +464,9 @@
   .car-slide{flex:none;width:100%;height:100%;scroll-snap-align:start}
   .mate-media>.car-slide{width:100%}
   .car-slide img,.car-slide video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .car-arr{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:var(--ink);display:grid;place-items:center;cursor:pointer;z-index:2;transition:background .2s,opacity .2s}
+  .car-arr:hover{background:#fff}.car-arr svg{width:18px;height:18px}
+  .car-arr.prev{left:10px}.car-arr.next{right:10px}.car-arr[disabled]{opacity:0;pointer-events:none}
   .car-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
   .car-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);transition:background .2s,transform .2s}
   .car-dots i.on{background:#fff;transform:scale(1.25)}
@@ -814,8 +817,13 @@
             <div class="car-slide"><img src="team/ilya-2.jpg" width="720" height="1280" alt="Илья Краснянский" loading="lazy" decoding="async"></div>
             <div class="car-slide"><img src="team/ilya-3.jpg" width="720" height="1280" alt="Илья Краснянский" loading="lazy" decoding="async"></div>
             <div class="car-slide"><img src="team/ilya-4.jpg" width="720" height="1280" alt="Илья Краснянский" loading="lazy" decoding="async"></div>
+            <div class="car-slide"><img src="team/ilya-5.jpg" width="720" height="1280" alt="Илья Краснянский" loading="lazy" decoding="async"></div>
+            <div class="car-slide"><img src="team/ilya-6.jpg" width="720" height="1060" alt="Илья Краснянский" loading="lazy" decoding="async"></div>
+            <div class="car-slide"><img src="team/ilya-7.jpg" width="720" height="902" alt="Илья Краснянский" loading="lazy" decoding="async"></div>
+            <div class="car-slide"><img src="team/ilya-8.jpg" width="720" height="932" alt="Илья Краснянский" loading="lazy" decoding="async"></div>
           </div>
-          <div class="car-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <button class="car-arr prev" type="button" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="car-arr next" type="button" aria-label="Дальше"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+          <div class="car-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <h3>Илья Краснянский</h3>
         <p class="mate-role">Мой партнёр, стратег</p>
@@ -1129,8 +1137,12 @@
     function sync(){
       const i = Math.round(tr.scrollLeft / tr.clientWidth);
       dots.forEach((d,k) => d.classList.toggle('on', k === i));
+      pv.disabled = i <= 0; nx.disabled = i >= dots.length - 1;
       if (v){ (vis && i === 0) ? v.play().catch(()=>{}) : v.pause(); }
     }
+    const pv = box.querySelector('.prev'), nx = box.querySelector('.next');
+    pv.addEventListener('click', () => tr.scrollBy({left:-tr.clientWidth, behavior:'smooth'}));
+    nx.addEventListener('click', () => tr.scrollBy({left:tr.clientWidth, behavior:'smooth'}));
     tr.addEventListener('scroll', sync, {passive:true});
     new IntersectionObserver(([e]) => { vis = e.isIntersecting; sync(); }, {threshold:.4}).observe(box);
     sync();
