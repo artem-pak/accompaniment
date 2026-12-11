@@ -262,6 +262,12 @@
 
   /* ---------- 8. как проходит ---------- */
   .dates{margin-top:40px;display:grid;gap:12px}
+  .dt{background:#161616;border:1px solid #262626;border-radius:28px;padding:26px 26px 28px}
+  .dt b{display:block;font-size:clamp(40px,5vw,64px);line-height:1;font-weight:700;letter-spacing:-.05em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .dt h3{margin-top:14px;font-size:clamp(20px,1.8vw,24px);font-weight:600;letter-spacing:-.02em;color:#fff}
+  .dt p{margin-top:6px;font-size:clamp(16px,1.3vw,18px);line-height:1.5;color:rgba(255,255,255,.68)}
+  .dates-note{font-size:15px;line-height:1.5;color:rgba(255,255,255,.6)}
+  @media (min-width:860px){.dates{grid-template-columns:1fr 1fr;gap:16px}.dt{padding:34px 34px 36px}.dates-note{grid-column:1/-1}}
   .date{background:var(--card);border-radius:28px;padding:28px 26px}
   .date .when{font-size:clamp(36px,4.6vw,56px);line-height:1;font-weight:600;letter-spacing:-.05em;color:var(--accent-ink)}
   .date h3{margin-top:12px;font-size:20px;font-weight:600;letter-spacing:-.02em}
@@ -871,7 +877,19 @@
         <p>Твой доход — доля от&nbsp;продаж проекта, выплаты каждую неделю. Сумма зависит от&nbsp;эксперта, ниши и&nbsp;твоей работы.</p>
       </li>
     </ol>
-    <p class="dates">14 декабря стартует предобучение: 4 недели на&nbsp;агентов, поиск эксперта и&nbsp;рассылки. 11 января стартует поток: 2 месяца работы над&nbsp;проектом. Сроки у&nbsp;каждого свои, зависят от&nbsp;эксперта и&nbsp;от&nbsp;того, как&nbsp;быстро ты&nbsp;действуешь.</p>
+    <div class="dates">
+      <div class="dt">
+        <b>14&nbsp;декабря</b>
+        <h3>Старт предобучения</h3>
+        <p>4&nbsp;недели на&nbsp;агентов, поиск эксперта и&nbsp;рассылки.</p>
+      </div>
+      <div class="dt">
+        <b>11&nbsp;января</b>
+        <h3>Старт потока</h3>
+        <p>2&nbsp;месяца работы над проектом.</p>
+      </div>
+      <p class="dates-note">Сроки у&nbsp;каждого свои, зависят от&nbsp;эксперта и&nbsp;от&nbsp;того, как быстро ты&nbsp;действуешь.</p>
+    </div>
     <div class="cta"><a class="btn js-scroll" href="#offer">Хочу свой проект</a></div>
   </div>
 </section>
