@@ -475,12 +475,12 @@
   .mate p{padding:0 10px;font-size:clamp(16px,1.3vw,18px);line-height:1.5;color:var(--text)}
   @media (min-width:860px){.team{grid-template-columns:1fr 1fr;gap:16px;align-items:start}.mate{padding:20px 20px 36px}.mate h3,.mate p{padding:0 14px}}
   .terms{margin-top:36px;display:grid;gap:12px}
-  .term{background:#161616;border:1px solid #262626;border-radius:28px;padding:26px 26px 28px}
-  .term.main{border:1px solid transparent;background:linear-gradient(#161616,#161616) padding-box,var(--grad) border-box}
-  .term h3{font-size:clamp(22px,2vw,28px);line-height:1.15;font-weight:600;letter-spacing:-.03em;color:#fff}
+  .term{background:var(--card);border:2px solid transparent;border-radius:28px;padding:26px 26px 28px}
+  .term.main{background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box}
+  .term h3{font-size:clamp(22px,2vw,28px);line-height:1.15;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
   .term.main h3{font-size:clamp(26px,2.6vw,34px)}
-  .term p{margin-top:12px;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:rgba(255,255,255,.72)}
-  .term p a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .term p{margin-top:12px;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:var(--text)}
+  .term p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
   .terms-you{margin-top:32px}
   .terms-you p{font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:rgba(255,255,255,.72)}
   @media (min-width:860px){.terms{grid-template-columns:repeat(6,1fr);gap:16px}.term{grid-column:span 2;padding:34px 32px}.term.main{grid-column:span 3}}
