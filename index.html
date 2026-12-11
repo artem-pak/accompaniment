@@ -475,10 +475,15 @@
   .mate p{padding:0 10px;font-size:clamp(16px,1.3vw,18px);line-height:1.5;color:var(--text)}
   @media (min-width:860px){.team{grid-template-columns:1fr 1fr;gap:16px;align-items:start}.mate{padding:20px 20px 36px}.mate h3,.mate p{padding:0 14px}}
   .terms{margin-top:36px;display:grid;gap:12px}
-  .term{background:#161616;border:1px solid #262626;border-radius:28px;padding:28px 26px}
+  .term{background:#161616;border:1px solid #262626;border-radius:28px;padding:26px 26px 28px}
+  .term.main{border:1px solid transparent;background:linear-gradient(#161616,#161616) padding-box,var(--grad) border-box}
   .term h3{font-size:clamp(22px,2vw,28px);line-height:1.15;font-weight:600;letter-spacing:-.03em;color:#fff}
+  .term.main h3{font-size:clamp(26px,2.6vw,34px)}
   .term p{margin-top:12px;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:rgba(255,255,255,.72)}
-  @media (min-width:860px){.terms{grid-template-columns:repeat(3,1fr);gap:16px}.term{padding:34px 32px}}
+  .term p a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .terms-you{margin-top:32px}
+  .terms-you p{font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:rgba(255,255,255,.72)}
+  @media (min-width:860px){.terms{grid-template-columns:repeat(6,1fr);gap:16px}.term{grid-column:span 2;padding:34px 32px}.term.main{grid-column:span 3}}
   .seats-note{margin:20px auto 0;max-width:560px;text-align:center;font-size:clamp(16px,1.3vw,18px);line-height:1.5;color:var(--text)}
 </style>
 </head>
@@ -501,7 +506,7 @@
 
     <div class="cta">
       <a class="btn js-scroll" href="#offer">Хочу свой проект</a>
-      <p class="note">Бесплатный разбор на&nbsp;40&nbsp;минут. Составим план, как&nbsp;найти эксперта и&nbsp;выстроить проект с&nbsp;целью 150.000₽ в&nbsp;месяц</p>
+      <p class="note">Запишись на&nbsp;бесплатный разбор на&nbsp;40 минут. Составим план, как&nbsp;найти эксперта и&nbsp;выстроить проект, чтобы тебе делать от&nbsp;150.000₽ в&nbsp;месяц. Там&nbsp;же&nbsp;расскажу про&nbsp;моё&nbsp;сопровождение</p>
     </div>
     </div>
 
@@ -1021,14 +1026,21 @@
   </div>
 </section>
 
-<!-- ===================== УСЛОВИЯ ===================== -->
+<!-- ===================== ГАРАНТИИ ===================== -->
 <section id="terms" class="dark">
   <div class="wrap">
-    <h2>Условия</h2>
+    <h2>Какие гарантии я&nbsp;даю</h2>
+    <p class="lead">Стопроцентную гарантию заработка дают только инфоцыгане. Мы&nbsp;оба&nbsp;понимаем: чтобы прийти к&nbsp;результату, работать придётся и&nbsp;тебе, и&nbsp;мне. Ответственность за&nbsp;результат на&nbsp;нас&nbsp;двоих. Поэтому деньги я&nbsp;не&nbsp;гарантирую. Зато гарантирую всё, что&nbsp;зависит от&nbsp;меня.</p>
     <div class="terms">
-      <div class="term"><h3>Что я гарантирую</h3><p>Передаю метод из&nbsp;6 этапов, 9+ агентов, готовые сообщения, презентацию и&nbsp;шаблон договора, мастер-классы и&nbsp;созвоны в&nbsp;Zoom. Условия оферты открыты на&nbsp;сайте до&nbsp;оплаты.</p></div>
-      <div class="term"><h3>Чего не гарантирую</h3><p>Дохода. Результат зависит от&nbsp;эксперта, ниши и&nbsp;твоих действий.</p></div>
-      <div class="term"><h3>Если не найдёшь эксперта</h3><p>После 100 рассылок, которые я&nbsp;одобрил, я&nbsp;сам&nbsp;подберу тебе эксперта и&nbsp;подготовлю к&nbsp;разговору.</p></div>
+      <div class="term main"><h3>Гарантия проекта</h3><p>Если ты&nbsp;не&nbsp;нашёл эксперта, после 50 рассылок, которые я&nbsp;одобрил, сам&nbsp;подберу тебе эксперта и&nbsp;подготовлю к&nbsp;разговору с&nbsp;ним.</p></div>
+      <div class="term main"><h3>Гарантия результата</h3><p>Если ты&nbsp;изучил все&nbsp;модули, выполнил все&nbsp;задания и&nbsp;не&nbsp;получил существенного для&nbsp;себя результата, мы&nbsp;отправим тебя в&nbsp;следующий поток за&nbsp;наш&nbsp;счёт.</p></div>
+      <div class="term"><h3>Гарантия метода</h3><p>Передаю метод целиком: 6 этапов, 9+ агентов, готовые сообщения, презентацию и&nbsp;шаблон договора.</p></div>
+      <div class="term"><h3>Гарантия поддержки</h3><p>Провожу мастер-классы и&nbsp;созвоны в&nbsp;Zoom и&nbsp;отвечаю тебе в&nbsp;чате.</p></div>
+      <div class="term"><h3>Гарантия прозрачности</h3><p>Все <a href="docs/offer.html" target="_blank" rel="noopener">условия оферты</a>&nbsp;открыты на&nbsp;сайте до&nbsp;оплаты. Ты&nbsp;читаешь их&nbsp;заранее, а&nbsp;не&nbsp;узнаёшь после.</p></div>
+    </div>
+    <div class="prose narrow terms-you">
+      <p>Выполняешь шаги, отправляешь рассылки, выходишь на&nbsp;созвоны с&nbsp;экспертом и&nbsp;уделяешь проекту 3–4 часа в&nbsp;день.</p>
+      <p>Моя&nbsp;часть гарантирована. Твоя часть решает, как&nbsp;быстро и&nbsp;как&nbsp;далеко ты&nbsp;уйдёшь.</p>
     </div>
   </div>
 </section>
@@ -1052,15 +1064,15 @@
         <p>Можно зайти и&nbsp;в&nbsp;нулевой проект. Но&nbsp;сначала придётся потратить время, чтобы нащупать темы, которые залетают, и&nbsp;настроить алгоритм. Поэтому я&nbsp;советую брать экспертов хотя бы&nbsp;от&nbsp;5.000 подписчиков: с&nbsp;ними проще начать.</p>
         <p>Сейчас подписчики почти ничего не&nbsp;решают. Важно, сколько набирают рилсы, видео на&nbsp;YouTube и&nbsp;в&nbsp;TikTok. У&nbsp;эксперта может быть 2.000 подписчиков, но&nbsp;каждый рилс стабильно собирает 2–3 тысячи просмотров. С&nbsp;такими просмотрами уже&nbsp;можно получать заинтересованных клиентов и&nbsp;делать продажи.</p></details>
       <details><summary>У&nbsp;меня работа или&nbsp;учёба. Сколько времени это&nbsp;займёт?<i></i></summary>
-        <p>Работать по&nbsp;модели можно 2–3&nbsp;часа в&nbsp;день. Я&nbsp;сам начинал параллельно с&nbsp;работой и&nbsp;универом и&nbsp;изучал всё&nbsp;ночами.</p></details>
+        <p>Работать по&nbsp;модели можно 3–4&nbsp;часа в&nbsp;день. Я&nbsp;сам начинал параллельно с&nbsp;работой и&nbsp;универом и&nbsp;изучал всё&nbsp;ночами.</p></details>
       <details><summary>Хватит ли&nbsp;2&nbsp;месяцев?<i></i></summary>
         <p>Да. Кто-то получает результат раньше, кто-то позже. Одни сразу готовы в&nbsp;бой, а&nbsp;другим сначала нужно перепрошить убеждения и&nbsp;страхи.</p></details>
       <details><summary>А&nbsp;если я&nbsp;не&nbsp;найду эксперта?<i></i></summary>
-        <p>Найдёшь. Но&nbsp;если ты&nbsp;отправишь 100&nbsp;рассылок, которые я&nbsp;проверю и&nbsp;одобрю, и&nbsp;ни&nbsp;один эксперт не&nbsp;выйдет с&nbsp;тобой на&nbsp;созвон, я&nbsp;сам подберу тебе эксперта и&nbsp;подготовлю тебя к&nbsp;созвону с&nbsp;ним.</p></details>
+        <p>Найдёшь. Но&nbsp;если ты&nbsp;отправишь 50&nbsp;рассылок, которые я&nbsp;проверю и&nbsp;одобрю, и&nbsp;ни&nbsp;один эксперт не&nbsp;выйдет с&nbsp;тобой на&nbsp;созвон, я&nbsp;сам подберу тебе эксперта и&nbsp;подготовлю тебя к&nbsp;созвону с&nbsp;ним.</p></details>
       <details><summary>Я&nbsp;не&nbsp;опоздал? Ниша не&nbsp;занята?<i></i></summary>
         <p>Нет. Людей, которые так&nbsp;используют нейросети, единицы, особенно в&nbsp;России. А&nbsp;экспертов, которые в&nbsp;этом не&nbsp;разбираются и&nbsp;хотят зарабатывать больше, очень много, и&nbsp;ты&nbsp;для&nbsp;них отличное решение. Большинство людей ленятся в&nbsp;это&nbsp;вникать, поэтому, если ты&nbsp;разберёшься, конкуренции почти не&nbsp;будет.</p></details>
       <details><summary>А&nbsp;если у&nbsp;меня не&nbsp;получится?<i></i></summary>
-        <p>Я&nbsp;не&nbsp;даю 100% гарантии, что&nbsp;ты&nbsp;будешь зарабатывать. Так делают только инфоцыгане и&nbsp;те, кто&nbsp;хочет развести тебя на&nbsp;деньги. Моя главная гарантия&nbsp;— я&nbsp;полностью передам тебе модель, которая работает у&nbsp;меня и&nbsp;у&nbsp;ребят, которые учились у&nbsp;меня. Результат зависит от&nbsp;тебя и&nbsp;твоих действий. Если ты&nbsp;не&nbsp;готов брать ответственность за&nbsp;свои действия и&nbsp;свою жизнь, скорее всего, ничего не&nbsp;получится. А&nbsp;если готов, я&nbsp;сделаю всё, что&nbsp;в&nbsp;моих силах, чтобы довести тебя до&nbsp;результата.</p></details>
+        <p>Я&nbsp;не&nbsp;даю 100% гарантии, что&nbsp;ты&nbsp;будешь зарабатывать. Так делают только инфоцыгане и&nbsp;те, кто&nbsp;хочет развести тебя на&nbsp;деньги. Зато я&nbsp;гарантирую всё, что&nbsp;зависит от&nbsp;меня. Если ты&nbsp;не&nbsp;нашёл эксперта, после 50&nbsp;рассылок, которые я&nbsp;одобрил, сам подберу тебе эксперта. Если ты&nbsp;изучил все модули, выполнил все задания и&nbsp;не&nbsp;получил существенного для&nbsp;себя результата, мы&nbsp;отправим тебя в&nbsp;следующий поток за&nbsp;наш счёт. Метод передаю целиком, мастер-классы и&nbsp;созвоны провожу, а&nbsp;условия оферты открыты на&nbsp;сайте до&nbsp;оплаты. Результат зависит от&nbsp;тебя и&nbsp;твоих действий. Если ты&nbsp;не&nbsp;готов брать ответственность за&nbsp;свои действия и&nbsp;свою жизнь, скорее всего, ничего не&nbsp;получится. А&nbsp;если готов, я&nbsp;сделаю всё, что&nbsp;в&nbsp;моих силах, чтобы довести тебя до&nbsp;результата.</p></details>
       <details><summary>Сейчас нет денег на&nbsp;обучение.<i></i></summary>
         <p>Есть рассрочка на&nbsp;12&nbsp;или&nbsp;24&nbsp;месяца без&nbsp;процентов, первый платёж только через месяц. Или зайди на&nbsp;следующий поток, когда появятся деньги, но&nbsp;он, скорее всего, будет дороже.</p></details>
       <details><summary>Входит ли&nbsp;подписка на&nbsp;Claude или&nbsp;ChatGPT в&nbsp;цену?<i></i></summary>
