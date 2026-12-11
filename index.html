@@ -454,6 +454,30 @@
     .tg-card{padding:40px 36px}
     .f-top{flex-direction:row;justify-content:space-between;align-items:flex-end}
   }
+
+  /* ---------- Команда, условия, сроки ---------- */
+  .team{margin-top:40px;display:grid;gap:12px}
+  .mate{background:var(--card);border-radius:28px;padding:16px 16px 28px;display:flex;flex-direction:column;gap:12px;min-width:0}
+  .mate-media{position:relative;border-radius:20px;overflow:hidden;background:#111;aspect-ratio:3/4}
+  .car-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .car-track::-webkit-scrollbar{display:none}
+  .car-slide{flex:none;width:100%;height:100%;scroll-snap-align:start}
+  .mate-media>.car-slide{width:100%}
+  .car-slide img,.car-slide video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .car-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+  .car-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);transition:background .2s,transform .2s}
+  .car-dots i.on{background:#fff;transform:scale(1.25)}
+  .mate h3{margin-top:8px;padding:0 10px;font-size:clamp(24px,2.3vw,30px);line-height:1.15;font-weight:600;letter-spacing:-.035em}
+  .mate-role{padding:0 10px;font-size:15px!important;font-weight:600;color:var(--accent-ink)!important}
+  .mate p{padding:0 10px;font-size:clamp(16px,1.3vw,18px);line-height:1.5;color:var(--text)}
+  @media (min-width:860px){.team{grid-template-columns:1fr 1fr;gap:16px;align-items:start}.mate{padding:20px 20px 36px}.mate h3,.mate p{padding:0 14px}}
+  .terms{margin-top:36px;display:grid;gap:12px}
+  .term{background:#161616;border:1px solid #262626;border-radius:28px;padding:28px 26px}
+  .term h3{font-size:clamp(22px,2vw,28px);line-height:1.15;font-weight:600;letter-spacing:-.03em;color:#fff}
+  .term p{margin-top:12px;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:rgba(255,255,255,.72)}
+  @media (min-width:860px){.terms{grid-template-columns:repeat(3,1fr);gap:16px}.term{padding:34px 32px}}
+  .dates{margin-top:32px;max-width:720px;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:rgba(255,255,255,.68)}
+  .seats-note{margin:20px auto 0;max-width:560px;text-align:center;font-size:clamp(16px,1.3vw,18px);line-height:1.5;color:var(--text)}
 </style>
 </head>
 <body>
@@ -777,6 +801,38 @@
   </div>
 </section>
 
+<!-- ===================== КТО ЕЩЁ БУДЕТ РАБОТАТЬ ===================== -->
+<section id="team">
+  <div class="wrap">
+    <h2>Кто ещё будет работать на&nbsp;сопровождении?</h2>
+    <div class="team">
+      <article class="mate">
+        <div class="mate-media" data-car>
+          <div class="car-track">
+            <div class="car-slide"><video src="team/ilya.mp4" poster="team/ilya-poster.jpg" muted loop playsinline preload="none" aria-label="Илья Краснянский"></video></div>
+            <div class="car-slide"><img src="team/ilya-1.jpg" width="720" height="1280" alt="Илья Краснянский" loading="lazy" decoding="async"></div>
+            <div class="car-slide"><img src="team/ilya-2.jpg" width="720" height="1280" alt="Илья Краснянский" loading="lazy" decoding="async"></div>
+            <div class="car-slide"><img src="team/ilya-3.jpg" width="720" height="1280" alt="Илья Краснянский" loading="lazy" decoding="async"></div>
+            <div class="car-slide"><img src="team/ilya-4.jpg" width="720" height="1280" alt="Илья Краснянский" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="car-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <h3>Илья Краснянский</h3>
+        <p class="mate-role">Мой партнёр, стратег</p>
+        <p>Вместе мы&nbsp;сделали в&nbsp;проектах больше $1.000.000. Илья гениальный стратег: системный, следит за&nbsp;каждой цифрой проекта и&nbsp;умеет вести переговоры. Он&nbsp;создал наш&nbsp;метод поиска экспертов через ИИ. Больше 5 лет&nbsp;в&nbsp;продюсировании и&nbsp;инфобизнесе.</p>
+        <p>В&nbsp;сопровождении Илья вместе со&nbsp;мной проводит разборы, помогает собрать стратегию под&nbsp;эксперта и&nbsp;продукт и&nbsp;отвечает на&nbsp;твои вопросы в&nbsp;чате.</p>
+      </article>
+      <article class="mate">
+        <div class="mate-media"><div class="car-slide"><img src="team/anna.jpg" width="640" height="640" alt="Анна Нижевясова" loading="lazy" decoding="async"></div></div>
+        <h3>Анна Нижевясова</h3>
+        <p class="mate-role">Руководитель продаж в наших проектах</p>
+        <p>У&nbsp;Анны большой опыт в&nbsp;продажах и&nbsp;на&nbsp;позиции руководителя отдела продаж. Отделы продаж под&nbsp;её&nbsp;руководством принесли бизнесам продаж больше чем&nbsp;на&nbsp;2 млрд₽. Это&nbsp;выручка клиентов, а&nbsp;не&nbsp;личный доход Анны.</p>
+        <p>В&nbsp;сопровождении Анна научит тебя закрывать продажи у&nbsp;эксперта. Разберёт, как&nbsp;вести клиента от&nbsp;первого сообщения до&nbsp;оплаты, что&nbsp;говорить на&nbsp;созвоне и&nbsp;как&nbsp;выстроить CRM, чтобы ни&nbsp;один клиент не&nbsp;потерялся и&nbsp;каждая заявка доходила до&nbsp;сделки.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== ЭКРАН 7. РЕЗУЛЬТАТ ===================== -->
 <section id="result" class="dark">
   <div class="wrap">
@@ -808,6 +864,7 @@
         <p>Твой доход — доля от&nbsp;продаж проекта, выплаты каждую неделю. Сумма зависит от&nbsp;эксперта, ниши и&nbsp;твоей работы.</p>
       </li>
     </ol>
+    <p class="dates">14 декабря стартует предобучение: 4 недели на&nbsp;агентов, поиск эксперта и&nbsp;рассылки. 11 января стартует поток: 2 месяца работы над&nbsp;проектом. Сроки у&nbsp;каждого свои, зависят от&nbsp;эксперта и&nbsp;от&nbsp;того, как&nbsp;быстро ты&nbsp;действуешь.</p>
     <div class="cta"><a class="btn js-scroll" href="#offer">Хочу свой проект</a></div>
   </div>
 </section>
@@ -890,6 +947,7 @@
         </ul>
       </div>
     </div>
+    <p class="seats-note">Не&nbsp;уверен&nbsp;— приходи на&nbsp;разбор. Он&nbsp;бесплатный, решение принимаешь после него и&nbsp;без&nbsp;давления.</p>
     <div class="cta"><a class="btn js-scroll" href="#offer">Хочу свой проект</a></div>
   </div>
 </section>
@@ -951,13 +1009,21 @@
 <section id="price">
   <div class="wrap">
     <h2>Сколько стоит начать со&nbsp;мной работать?</h2>
-    <div class="price-range">
-      <div class="pr-card"><span>от</span><b>30.000₽</b></div>
-      <div class="pr-card"><span>до</span><b>500.000₽</b></div>
-    </div>
     <div class="prose narrow story">
-      <p>У&nbsp;меня есть разные форматы внедрения моей модели. Цена зависит от&nbsp;твоих амбиций и&nbsp;от&nbsp;того, насколько плотно я&nbsp;буду помогать тебе лично.</p>
+      <p>Цену называю на&nbsp;бесплатном разборе, когда пойму твою ситуацию. Оплатить можно сразу или&nbsp;в&nbsp;рассрочку на&nbsp;12 или&nbsp;24 месяца без&nbsp;процентов, первый платёж через месяц.</p>
       <p>Какой формат подойдёт тебе, разберём на&nbsp;бесплатном созвоне.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== УСЛОВИЯ ===================== -->
+<section id="terms" class="dark">
+  <div class="wrap">
+    <h2>Условия</h2>
+    <div class="terms">
+      <div class="term"><h3>Что я гарантирую</h3><p>Передаю метод из&nbsp;6 этапов, 9+ агентов, готовые сообщения, презентацию и&nbsp;шаблон договора, мастер-классы и&nbsp;созвоны в&nbsp;Zoom. Условия оферты открыты на&nbsp;сайте до&nbsp;оплаты.</p></div>
+      <div class="term"><h3>Чего не гарантирую</h3><p>Дохода. Результат зависит от&nbsp;эксперта, ниши и&nbsp;твоих действий.</p></div>
+      <div class="term"><h3>Если не найдёшь эксперта</h3><p>После 100 рассылок, которые я&nbsp;одобрил, я&nbsp;сам&nbsp;подберу тебе эксперта и&nbsp;подготовлю к&nbsp;разговору.</p></div>
     </div>
   </div>
 </section>
@@ -967,14 +1033,24 @@
   <div class="wrap">
     <h2>Частые вопросы</h2>
     <div class="faq">
+      <details><summary>Что&nbsp;за&nbsp;профессия, это&nbsp;не&nbsp;схема, которая устарела?<i></i></summary>
+        <p>Профессия называется продюсер онлайн-экспертов. У&nbsp;эксперта есть аудитория и&nbsp;знания, но&nbsp;нет&nbsp;команды, которая превращает их&nbsp;в&nbsp;стабильные продажи. Продюсер берёт это&nbsp;на&nbsp;себя: придумывает стратегию под&nbsp;его&nbsp;блог, привлекает подписчиков, выстраивает воронку, ведёт запуски и&nbsp;продажи. Взамен получает процент с&nbsp;продаж по&nbsp;договору.</p>
+        <p>Схемой это&nbsp;было бы, если бы&nbsp;платил ты&nbsp;или&nbsp;эксперт заранее. Здесь наоборот: эксперт ничего не&nbsp;платит вперёд, а&nbsp;ты&nbsp;получаешь деньги только тогда, когда у&nbsp;него идут продажи. Выплаты приходят каждую неделю, пока вы&nbsp;работаете вместе, а&nbsp;условия прописаны в&nbsp;договоре.</p>
+        <p>Устареть профессия не&nbsp;успела, потому что&nbsp;опирается на&nbsp;постоянную потребность: экспертам нужны клиенты, а&nbsp;заниматься продвижением сами они&nbsp;не&nbsp;хотят и&nbsp;не&nbsp;умеют. Я&nbsp;в&nbsp;этой нише 5 лет, и&nbsp;за&nbsp;это&nbsp;время сменились инструменты. Сейчас часть работы делают ИИ-агенты: ищут экспертов, пишут сообщения, собирают презентации и&nbsp;договоры. Поэтому войти в&nbsp;профессию стало проще и&nbsp;быстрее, чем&nbsp;раньше.</p></details>
       <details><summary>Нужен ли&nbsp;опыт? Я&nbsp;не&nbsp;из&nbsp;маркетинга.<i></i></summary>
         <p>Нет. Я&nbsp;с&nbsp;нуля дам тебе всю базу по&nbsp;маркетингу, которая нужна для&nbsp;работы с&nbsp;экспертами. А&nbsp;мои&nbsp;агенты помогут быстро влиться в&nbsp;индустрию.</p></details>
       <details><summary>Возьмёт ли&nbsp;меня эксперт без&nbsp;кейсов и&nbsp;портфолио?<i></i></summary>
         <p>Ты&nbsp;приходишь со&nbsp;стратегией под&nbsp;его&nbsp;блог. Эксперт смотрит на&nbsp;план, как&nbsp;ему заработать больше, а&nbsp;не&nbsp;на&nbsp;портфолио.</p></details>
+      <details><summary>Нужно ли&nbsp;брать экспертов с&nbsp;большой аудиторией, 50 тысяч подписчиков и&nbsp;больше?<i></i></summary>
+        <p>Нет. Чтобы выйти на&nbsp;первые деньги, большая аудитория не&nbsp;нужна. Хватит и&nbsp;5.000 подписчиков.</p>
+        <p>Дело не&nbsp;в&nbsp;цифре. Результат можно сделать и&nbsp;с&nbsp;меньшим числом. Но&nbsp;если у&nbsp;эксперта 5.000, значит, он&nbsp;уже&nbsp;снимал контент, умеет работать на&nbsp;камеру, выпускал рилсы, и&nbsp;они&nbsp;начали набирать просмотры. Тогда нам&nbsp;сразу понятно, какой контент делать, чтобы быстро расти и&nbsp;масштабировать его&nbsp;и&nbsp;его&nbsp;продукты.</p>
+        <p>Можно зайти и&nbsp;в&nbsp;нулевой проект. Но&nbsp;сначала придётся потратить время, чтобы нащупать темы, которые залетают, и&nbsp;настроить алгоритм. Поэтому я&nbsp;советую брать экспертов хотя бы&nbsp;от&nbsp;5.000 подписчиков: с&nbsp;ними проще начать.</p>
+        <p>Сейчас подписчики почти ничего не&nbsp;решают. Важно, сколько набирают рилсы, видео на&nbsp;YouTube и&nbsp;в&nbsp;TikTok. У&nbsp;эксперта может быть 2.000 подписчиков, но&nbsp;каждый рилс стабильно собирает 2–3 тысячи просмотров. С&nbsp;такими просмотрами уже&nbsp;можно получать заинтересованных клиентов и&nbsp;делать продажи.</p></details>
       <details><summary>У&nbsp;меня работа или&nbsp;учёба. Сколько времени это&nbsp;займёт?<i></i></summary>
         <p>Работать по&nbsp;модели можно 2–3&nbsp;часа в&nbsp;день. Я&nbsp;сам начинал параллельно с&nbsp;работой и&nbsp;универом и&nbsp;изучал всё&nbsp;ночами.</p></details>
       <details><summary>Хватит ли&nbsp;2&nbsp;месяцев?<i></i></summary>
-        <p>Да. Кто-то получает результат раньше, кто-то позже. Одни сразу готовы в&nbsp;бой, а&nbsp;другим сначала нужно перепрошить убеждения и&nbsp;страхи.</p></details>
+        <p>Да. Кто-то получает результат раньше, кто-то позже. Одни сразу готовы в&nbsp;бой, а&nbsp;другим сначала нужно перепрошить убеждения и&nbsp;страхи.</p>
+        <p>14 декабря стартует предобучение: 4 недели на&nbsp;агентов, поиск эксперта и&nbsp;рассылки. 11 января стартует поток: 2 месяца работы над&nbsp;проектом. Сроки у&nbsp;каждого свои, зависят от&nbsp;эксперта и&nbsp;от&nbsp;того, как&nbsp;быстро ты&nbsp;действуешь.</p></details>
       <details><summary>А&nbsp;если я&nbsp;не&nbsp;найду эксперта?<i></i></summary>
         <p>Найдёшь. Но&nbsp;если ты&nbsp;отправишь 100&nbsp;рассылок, которые я&nbsp;проверю и&nbsp;одобрю, и&nbsp;ни&nbsp;один эксперт не&nbsp;выйдет с&nbsp;тобой на&nbsp;созвон, я&nbsp;сам подберу тебе эксперта и&nbsp;подготовлю тебя к&nbsp;созвону с&nbsp;ним.</p></details>
       <details><summary>Я&nbsp;не&nbsp;опоздал? Ниша не&nbsp;занята?<i></i></summary>
@@ -983,6 +1059,8 @@
         <p>Я&nbsp;не&nbsp;даю 100% гарантии, что&nbsp;ты&nbsp;будешь зарабатывать. Так делают только инфоцыгане и&nbsp;те, кто&nbsp;хочет развести тебя на&nbsp;деньги. Моя главная гарантия&nbsp;— я&nbsp;полностью передам тебе модель, которая работает у&nbsp;меня и&nbsp;у&nbsp;ребят, которые учились у&nbsp;меня. Результат зависит от&nbsp;тебя и&nbsp;твоих действий. Если ты&nbsp;не&nbsp;готов брать ответственность за&nbsp;свои действия и&nbsp;свою жизнь, скорее всего, ничего не&nbsp;получится. А&nbsp;если готов, я&nbsp;сделаю всё, что&nbsp;в&nbsp;моих силах, чтобы довести тебя до&nbsp;результата.</p></details>
       <details><summary>Сейчас нет денег на&nbsp;обучение.<i></i></summary>
         <p>Есть рассрочка на&nbsp;12&nbsp;или&nbsp;24&nbsp;месяца без&nbsp;процентов, первый платёж только через месяц. Или зайди на&nbsp;следующий поток, когда появятся деньги, но&nbsp;он, скорее всего, будет дороже.</p></details>
+      <details><summary>Входит ли&nbsp;подписка на&nbsp;Claude или&nbsp;ChatGPT в&nbsp;цену?<i></i></summary>
+        <p>Нет, подписку оплачиваешь сам. Я&nbsp;помогу создать аккаунт и&nbsp;оплатить её&nbsp;из&nbsp;России.</p></details>
       <details><summary>Что будет на&nbsp;бесплатном разборе? Мне будут впаривать?<i></i></summary>
         <p>Подберём нишу, первых экспертов и&nbsp;составим план с&nbsp;целью выйти на&nbsp;150.000₽ в&nbsp;месяц. Если сопровождение тебе не&nbsp;подойдёт, план останется у&nbsp;тебя.</p></details>
     </div>
@@ -1043,6 +1121,20 @@
 
 <script>
   // Кнопка на экране 14 ведёт по ссылке Telegram с готовым сообщением (t.me/m/...).
+
+  // Карусель Ильи: точки и видео (играет только когда видно и показан первый слайд)
+  document.querySelectorAll('[data-car]').forEach(box => {
+    const tr = box.querySelector('.car-track'), dots = [...box.querySelectorAll('.car-dots i')], v = box.querySelector('video');
+    let vis = false;
+    function sync(){
+      const i = Math.round(tr.scrollLeft / tr.clientWidth);
+      dots.forEach((d,k) => d.classList.toggle('on', k === i));
+      if (v){ (vis && i === 0) ? v.play().catch(()=>{}) : v.pause(); }
+    }
+    tr.addEventListener('scroll', sync, {passive:true});
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; sync(); }, {threshold:.4}).observe(box);
+    sync();
+  });
 
   // Видео-отзыв играет только когда виден на экране и не грузится заранее
   document.querySelectorAll('.review-video video').forEach(v => {
