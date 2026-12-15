@@ -70,6 +70,7 @@
   .hero .marquee{margin-top:24px}
   @media (min-width:960px){.hero{--h1:clamp(44px,4.4vw,64px);padding:72px 0 72px}}
 
+  .hero-note{margin:14px auto 0;max-width:520px;font-size:12px;line-height:1.45;color:rgba(255,255,255,.45);text-align:center}
   /* ---------- таймер до старта ---------- */
   .timer{position:fixed;top:0;left:0;right:0;z-index:45;height:44px;display:flex;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:13px;font-weight:500}
   .timer::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--grad);opacity:.7}
@@ -131,6 +132,7 @@
   .gift p{margin:12px 12px 0;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:var(--text)}
   .gift .in{margin:14px 12px 0;align-self:flex-start;padding:6px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:500;color:var(--ink)}
   .seats{margin:20px 12px 0}
+  .seats-note{margin:0;font-size:14px;font-weight:600;color:var(--accent-ink)}
   .seats-bar{height:10px;border-radius:999px;background:var(--bg);overflow:hidden}
   .seats-bar i{display:block;height:100%;width:40%;border-radius:999px;background:var(--grad)}
   .seats-cap{margin-top:8px;display:flex;justify-content:space-between;font-size:14px;font-weight:600}
@@ -330,6 +332,7 @@
       <div><b>15&nbsp;млн&nbsp;₽</b><span>лично заработал за&nbsp;2&nbsp;года</span></div>
       <div><b>7&nbsp;лет</b><span>на&nbsp;удалёнке</span></div>
     </div>
+    <p class="hero-note">Это личные результаты Артёма и&nbsp;его проектов, а&nbsp;не&nbsp;обещание такого&nbsp;же дохода. Твой результат зависит от&nbsp;твоих действий.</p>
     <div class="cta">
       <a class="btn" href="#program">Посмотреть программу</a>
     </div>
@@ -474,8 +477,7 @@
         <h3>Скидка на&nbsp;Сопровождение</h3>
         <p>Скидка на&nbsp;моё флагманское Сопровождение, в&nbsp;котором я&nbsp;<strong>веду каждого ученика за&nbsp;руку</strong>: от&nbsp;освоения продюсирования до&nbsp;первого проекта и&nbsp;результата в&nbsp;нём.</p>
         <div class="seats">
-          <div class="seats-bar" role="img" aria-label="Занято 4 из 10 мест"><i></i></div>
-          <div class="seats-cap"><span>Занято 4&nbsp;из&nbsp;10&nbsp;мест</span><span>осталось 6</span></div>
+          <p class="seats-note">Количество мест ограничено. Условия объявлю в&nbsp;эфире 24&nbsp;декабря.</p>
         </div>
       </article>
       <article class="gift">
@@ -773,7 +775,7 @@
       <div class="f-tg">Написать мне в&nbsp;Telegram: <a href="https://t.me/andzen200" target="_blank" rel="noopener">@andzen200</a></div>
     </div>
     <div class="f-bottom">
-      <p>Результаты и&nbsp;сроки у&nbsp;каждого свои и&nbsp;зависят от&nbsp;твоих действий. Суммы дохода на&nbsp;странице&nbsp;— примеры и&nbsp;ориентир, а&nbsp;не&nbsp;гарантия заработка.</p>
+      <p>Результаты и&nbsp;сроки у&nbsp;каждого свои и&nbsp;зависят от&nbsp;твоих действий. Суммы дохода и&nbsp;выплат на&nbsp;странице&nbsp;— личные результаты Артёма, его партнёров и&nbsp;учеников, а&nbsp;не&nbsp;обещание такого&nbsp;же результата. Скидки и&nbsp;бонусы на&nbsp;другие программы не&nbsp;входят в&nbsp;стоимость марафона, их&nbsp;условия объявляются в&nbsp;эфире.</p>
       <p>Услуги оказывает ИП Нижевясова Анна Станиславовна · ИНН 690503942107 · ОГРНИП 321695200039136 · <a href="mailto:mg.ananizh@gmail.com">mg.ananizh@gmail.com</a></p>
       <p><a href="../docs/offer-marathon.html">Договор-оферта марафона</a> · <a href="../docs/privacy.html">Политика обработки персональных данных</a> · <a href="../docs/terms.html">Пользовательское соглашение</a> · <a href="../docs/consent.html">Согласие на&nbsp;обработку данных</a> · <a href="../docs/consent-ads.html">Согласие на&nbsp;рассылки</a></p>
       <p>* Instagram принадлежит компании Meta, признанной экстремистской организацией и&nbsp;запрещённой в&nbsp;РФ.</p>
@@ -792,16 +794,12 @@
     <p class="sum">Тариф «<span id="m-plan"></span>» · <b id="m-price"></b></p>
     <form id="pay-form" novalidate>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <label class="f"><span>Имя</span><input type="text" name="name" autocomplete="name" required></label>
-      <label class="f"><span>Электронная почта <i>— на&nbsp;неё придёт чек</i></span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>
-      <label class="f"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
-      <label class="f"><span>Telegram <i>— необязательно</i></span><input type="text" name="telegram" placeholder="@username" autocapitalize="off" spellcheck="false"></label>
       <label class="chk"><input type="checkbox" name="offer" required><span>Мне есть 18&nbsp;лет. Я&nbsp;ознакомлен(а) и&nbsp;согласен(на) с <a href="../docs/offer-marathon.html" target="_blank">Договором-офертой марафона</a>, включая порядок возврата, и&nbsp;принимаю <a href="../docs/terms.html" target="_blank">Пользовательское соглашение</a></span></label>
       <label class="chk"><input type="checkbox" name="pd" required><span>Даю <a href="../docs/consent.html" target="_blank">согласие на&nbsp;обработку персональных данных</a> на&nbsp;условиях <a href="../docs/privacy.html" target="_blank">Политики</a></span></label>
       <label class="chk"><input type="checkbox" name="ads"><span>Согласен(на) получать <a href="../docs/consent-ads.html" target="_blank">рекламные и&nbsp;информационные сообщения</a> <em>— необязательно</em></span></label>
       <p class="err" id="err" role="alert"></p>
       <button class="btn" type="submit" id="pay-btn">Перейти к&nbsp;оплате</button>
-      <p class="fine">Оплата проходит на&nbsp;платформе GetPlatinum: картой или&nbsp;через СБП. После оплаты придёт ссылка на&nbsp;закрытый канал марафона. Доход не&nbsp;гарантируется: результат зависит от&nbsp;твоих действий.</p>
+      <p class="fine">Имя, почту и&nbsp;телефон ты&nbsp;укажешь один раз на&nbsp;странице оплаты GetPlatinum, туда&nbsp;же придёт кассовый чек. Оплата картой или&nbsp;через СБП. После оплаты придёт ссылка на&nbsp;закрытый канал марафона. Доход не&nbsp;гарантируется: результат зависит от&nbsp;твоих действий.</p>
     </form>
   </div>
 </div>
@@ -826,14 +824,16 @@
         err = document.getElementById('err'), payBtn = document.getElementById('pay-btn');
   let plan = "990", lastFocus = null;
 
+  const SALES_END = Date.parse('2026-12-22T17:00:00+03:00'); // набор закрывается в момент старта
   function openModal(p){
+    if (Date.now() >= SALES_END) { alert('Набор на марафон закрыт: он уже стартовал. Чтобы узнать о следующем потоке, напиши в Telegram @andzen200.'); return; }
     plan = PLANS[p] ? p : "990";
     document.getElementById('m-plan').textContent = PLANS[plan].name;
     document.getElementById('m-price').textContent = PLANS[plan].price;
     err.classList.remove('on');
     lastFocus = document.activeElement;
     modal.classList.add('on'); document.body.style.overflow = 'hidden';
-    setTimeout(() => f.name.focus(), 50);
+    setTimeout(() => f.offer.focus(), 50);
   }
   function closeModal(){
     modal.classList.remove('on'); document.body.style.overflow = '';
@@ -847,26 +847,26 @@
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const msgs = [];
-    if (!f.name.value.trim()) msgs.push('укажи имя');
-    if (!f.email.validity.valid || !f.email.value) msgs.push('проверь почту');
-    if (f.phone.value.replace(/\D/g,'').length < 10) msgs.push('проверь телефон');
     if (!f.offer.checked) msgs.push('прими условия оферты');
     if (!f.pd.checked) msgs.push('дай согласие на обработку данных');
     if (msgs.length) { err.textContent = 'Чтобы продолжить: ' + msgs.join(', ') + '.'; err.classList.add('on'); return; }
     err.classList.remove('on');
     if (f.website.value) return; // бот
 
-    const lead = {tariff: 'Марафон: ' + PLANS[plan].name + ' (' + PLANS[plan].price + ')', name: f.name.value.trim(), email: f.email.value.trim(),
-      phone: f.phone.value.trim(), telegram: f.telegram.value.trim(), offer: f.offer.checked, pd: f.pd.checked, ads: f.ads.checked,
+    // Фиксируем согласие без персональных данных: номер согласия, тариф, время и редакция документов.
+    // Номер передаётся в ссылку оплаты (utm_content) и виден в заказе GetPlatinum, так согласие связывается с покупателем.
+    const consentId = 'c-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    const lead = {tariff: 'Марафон: ' + PLANS[plan].name + ' (' + PLANS[plan].price + ')', consent_id: consentId,
+      offer: f.offer.checked, pd: f.pd.checked, ads: f.ads.checked, at: new Date().toISOString(),
       page: location.pathname, docs: 'offer-marathon 15.12.2026', hp: ''};
     if (LEADS_URL) { try { fetch(LEADS_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(lead)}); } catch (_) {} }
 
-    if (PAY_LINKS[plan]) { payBtn.disabled = true; payBtn.textContent = 'Открываю оплату…'; setTimeout(() => { location.href = PAY_LINKS[plan]; }, 350); return; }
-    if (!PAY_API) { err.innerHTML = 'Заявка получена. Оплата откроется совсем скоро, а пока ' + tgFallback; err.classList.add('on'); return; }
+    if (PAY_LINKS[plan]) { const u = new URL(PAY_LINKS[plan]); u.searchParams.set('utm_content', consentId); payBtn.disabled = true; payBtn.textContent = 'Открываю оплату…'; setTimeout(() => { location.href = u.toString(); }, 350); return; }
+    if (!PAY_API) { err.innerHTML = 'Оплата откроется совсем скоро. Чтобы занять место прямо сейчас, ' + tgFallback; err.classList.add('on'); return; }
     payBtn.disabled = true; payBtn.textContent = 'Открываю оплату…';
     try {
       const r = await fetch(PAY_API, {method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({plan, name: lead.name, email: lead.email, phone: lead.phone, telegram: lead.telegram})});
+        body: JSON.stringify({plan, consent_id: consentId})});
       const data = await r.json();
       if (data.url) { location.href = data.url; return; }
       throw new Error(data.error || 'no url');
