@@ -70,6 +70,18 @@
   .hero .marquee{margin-top:24px}
   @media (min-width:960px){.hero{--h1:clamp(44px,4.4vw,64px);padding:72px 0 72px}}
 
+  /* ---------- таймер до старта ---------- */
+  .timer{position:fixed;top:0;left:0;right:0;z-index:45;height:44px;display:flex;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:13px;font-weight:500}
+  .timer::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--grad);opacity:.7}
+  .timer-label{color:rgba(255,255,255,.65)}
+  .timer-time{display:flex;gap:6px;font-variant-numeric:tabular-nums}
+  .timer-time span{display:inline-flex;align-items:baseline;gap:2px}
+  .timer-time b{font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .timer-time i{font-style:normal;font-size:11px;color:rgba(255,255,255,.55)}
+  body.has-timer{padding-top:44px}
+  html.has-timer{scroll-padding-top:44px}
+  @media (max-width:379px){.timer{gap:8px;font-size:12px}.timer-time b{font-size:15px}}
+
   /* ---------- новогоднее: гирлянды и снег ---------- */
   .dark,.hero,.final{position:relative}
   .garland{position:absolute;left:0;right:0;top:0;height:56px;background:url("garland.svg") repeat-x 0 0/200px 56px;pointer-events:none;z-index:2}
@@ -294,6 +306,10 @@
 <body>
 
 <!-- ===================== 1. ПЕРВЫЙ ЭКРАН ===================== -->
+<div class="timer" id="timer" role="timer" aria-live="off" hidden>
+  <span class="timer-label">До&nbsp;старта и&nbsp;закрытия набора</span>
+  <span class="timer-time"><span><b data-t="d">0</b><i>д</i></span><span><b data-t="h">00</b><i>ч</i></span><span><b data-t="m">00</b><i>м</i></span><span><b data-t="s">00</b><i>с</i></span></span>
+</div>
 <div class="hero-shell">
 <header class="hero dark">
   <canvas class="snow" aria-hidden="true"></canvas>
@@ -482,7 +498,7 @@
           <div class="msg ai"><p><b>Хук:</b> «3&nbsp;продукта, которые ты&nbsp;ешь каждый день…»</p><p><b>Сцены:</b> 4&nbsp;кадра на&nbsp;30&nbsp;секунд</p><p><b>Призыв:</b> написать слово в&nbsp;директ</p></div>
         </div>
         <h3><span class="nb">ИИ-агент</span> для&nbsp;сценариев рилсов, которые приводят клиентов эксперту</h3>
-        <p>Агент <strong>обучен на&nbsp;1000&nbsp;сценариев</strong>. Поможет по&nbsp;моим шаблонам собрать рилс, который приносит просмотры, подписчиков и&nbsp;заявки на&nbsp;продукт эксперта.</p>
+        <p>Агент <strong>обучен на&nbsp;1000 залетевших роликах</strong>. Поможет по&nbsp;моим шаблонам собрать рилс, который приносит просмотры, подписчиков и&nbsp;заявки на&nbsp;продукт эксперта.</p>
         <span class="in">В&nbsp;тарифе за&nbsp;2.990₽</span>
       </article>
     </div>
@@ -598,7 +614,7 @@
           <li class="all">Всё&nbsp;из&nbsp;тарифа за&nbsp;990₽</li>
           <li>Записи всех эфиров</li>
           <li><span class="nb">ИИ-агент</span> для&nbsp;разбора эксперта: поймёшь, стоит&nbsp;ли&nbsp;с&nbsp;ним работать и&nbsp;что&nbsp;ему предложить</li>
-          <li><span class="nb">ИИ-агент</span> для&nbsp;сценариев рилсов, обученный на&nbsp;1000&nbsp;сценариев</li>
+          <li><span class="nb">ИИ-агент</span> для&nbsp;сценариев рилсов, обученный на&nbsp;1000 залетевших роликах</li>
           <li>Зум 26&nbsp;декабря: разборы участников и&nbsp;ответы на&nbsp;вопросы</li>
         </ul>
         <button class="btn" type="button" data-buy="2990">Участвовать за&nbsp;2.990₽</button>
@@ -878,6 +894,22 @@
   document.querySelectorAll('.gift video').forEach(v => {
     new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(()=>{}) : v.pause(); }, {threshold:.3}).observe(v);
   });
+
+  // Таймер до старта марафона: 22 декабря 2026, 17:00 по Москве. После старта прячется.
+  (function(){
+    const START = Date.parse('2026-12-22T17:00:00+03:00');
+    const el = document.getElementById('timer'); if (!el) return;
+    const f = k => el.querySelector('[data-t="'+k+'"]');
+    const D = f('d'), H = f('h'), M = f('m'), S = f('s'), p = n => String(n).padStart(2,'0');
+    function tick(){
+      const left = START - Date.now();
+      if (left <= 0){ el.hidden = true; document.body.classList.remove('has-timer'); document.documentElement.classList.remove('has-timer'); clearInterval(id); return; }
+      const t = Math.floor(left/1000);
+      D.textContent = Math.floor(t/86400); H.textContent = p(Math.floor(t%86400/3600)); M.textContent = p(Math.floor(t%3600/60)); S.textContent = p(t%60);
+      if (el.hidden){ el.hidden = false; document.body.classList.add('has-timer'); document.documentElement.classList.add('has-timer'); }
+    }
+    const id = setInterval(tick, 1000); tick();
+  })();
 
   // Снег: падает только когда блок на экране; при «уменьшить движение» снежинки просто стоят
   (function(){
