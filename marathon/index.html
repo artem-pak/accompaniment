@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний марафон Артёма Пака</title>
+<meta name="description" content="Демо-версия флагманского Сопровождения: 4 встречи с Артёмом Паком с 22 декабря. Модель заработка от 150.000₽ в месяц на продюсировании экспертов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#ff3b3b;--accent-ink:#e0182d;--on-accent:#fff;
+    --grad:linear-gradient(90deg,#ff2e7a 0%,#ff3b3b 50%,#ff7a2e 100%);
+    --bg:#efefef;--card:#fff;--ink:#1c1c1c;--text:#4d4d4d;--muted:#636363;--line:#dcdcdc;--dark:#000;--wrap:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:"Inter Tight",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font:inherit}
+  .wrap{max-width:calc(var(--wrap) + 40px);margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  h2{font-size:clamp(40px,6.4vw,80px);line-height:1;font-weight:600;letter-spacing:-.05em;max-width:1000px;text-align:center;margin-left:auto;margin-right:auto}
+  section > .wrap > .lead{text-align:center;margin-left:auto;margin-right:auto}
+  strong{font-weight:600;color:var(--ink)}
+  .dark strong,.day strong,.plan strong,.mate strong,.bonus-plate strong{color:#fff}
+  .lead{margin-top:18px;font-size:clamp(18px,1.7vw,22px);line-height:1.4;color:var(--text);max-width:720px}
+  .note{font-size:14px;color:var(--muted)}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .dark{background:var(--dark);color:#fff}
+  .dark .lead{color:rgba(255,255,255,.72)}
+  .dark .note{color:rgba(255,255,255,.6)}
+  p,li,figcaption,summary{text-wrap:pretty}
+  h1,h2,h3{text-wrap:balance}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;width:100%;border:0;cursor:pointer;
+    background:var(--grad);color:#fff;font-weight:700;font-size:18px;letter-spacing:.02em;text-transform:uppercase;
+    padding:26px 40px;border-radius:22px;transition:filter .2s ease,transform .2s ease;text-align:center}
+  .btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .cta{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+
+  /* ---------- первый экран ---------- */
+  .hero-shell{position:relative;z-index:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.14))}
+  .hero{--h1:clamp(34px,8.6vw,64px);position:relative;overflow:hidden;border-radius:0 0 clamp(28px,4vw,56px) clamp(28px,4vw,56px);padding:24px 0 0;text-align:center}
+  .badge{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#1b1b1b;border:1px solid #2c2c2c;font-size:15px;font-weight:600;color:#fff}
+  .badge::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--grad)}
+  .facts{list-style:none;margin:14px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:820px}
+  .fact{display:inline-flex;align-items:baseline;gap:6px;padding:7px 13px;border-radius:999px;background:#141414;border:1px solid #262626;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}
+  .fact span{font-size:12px;font-weight:500;color:rgba(255,255,255,.5)}
+  .hero{padding:28px 0 56px}
+  .hero h1{margin:28px auto 0;max-width:900px;font-size:var(--h1);line-height:1.02;font-weight:600;letter-spacing:-.05em}
+  .by{margin-top:12px;font-size:clamp(18px,1.8vw,22px);font-weight:500;color:rgba(255,255,255,.7)}
+  .hero .lead{margin:20px auto 0}
+  .hero-stats{margin:32px auto 0;display:flex;justify-content:center;gap:clamp(18px,5vw,64px);max-width:720px}
+  .hero-stats>div{flex:1 1 0;min-width:0}
+  .hero-stats b{display:block;font-size:clamp(24px,4vw,44px);line-height:1;font-weight:700;letter-spacing:-.045em;color:#fff;white-space:nowrap}
+  .hero-stats span{display:block;margin-top:6px;font-size:clamp(12px,1.2vw,15px);line-height:1.35;color:rgba(255,255,255,.65)}
+  .hero .cta{margin-top:32px}
+  .life-cap{margin-top:56px;font-size:clamp(20px,2.4vw,30px);font-weight:600;letter-spacing:-.03em}
+  .hero .marquee{margin-top:24px}
+  @media (min-width:960px){.hero{--h1:clamp(44px,4.4vw,64px);padding:36px 0 72px}}
+
+  /* ---------- бегущие ленты ---------- */
+  .marquee{margin-top:40px;overflow:hidden}
+  .marquee-track{display:flex;gap:12px;width:max-content;animation:run 110s linear infinite;will-change:transform}
+  .marquee-track+.marquee-track{margin-top:12px}
+  .marquee-track.rev{animation-direction:reverse}
+  .marquee img{flex:none;height:220px;width:auto;border-radius:24px;object-fit:cover}
+  .marquee .pay{height:170px;width:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:20px;background:#303030}
+  .marquee .stu{height:130px;width:auto;border-radius:14px;object-fit:cover}
+  .marquee.off .marquee-track{animation-play-state:paused}
+  @keyframes run{to{transform:translateX(calc(-50% - 6px))}}
+  @media (min-width:640px){.marquee img{height:330px}.marquee .pay{height:240px}.marquee .stu{height:190px;border-radius:18px}.marquee-track+.marquee-track{margin-top:16px}}
+  .swipe{margin-top:14px;text-align:center;font-size:15px;color:var(--muted)}
+
+  /* ---------- программа ---------- */
+  .program{list-style:none;margin-top:40px;display:grid;gap:12px}
+  .day{background:#111;border:1px solid #262626;border-radius:28px;padding:28px 26px;display:flex;flex-direction:column}
+  .day-when{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .day-when b{font-size:clamp(34px,4vw,48px);line-height:1;font-weight:700;letter-spacing:-.05em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .day-when span{font-size:15px;color:rgba(255,255,255,.6)}
+  .day h3{margin-top:18px;font-size:clamp(22px,2.2vw,28px);line-height:1.15;font-weight:600;letter-spacing:-.03em;color:#fff}
+  .day p{margin-top:12px;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:rgba(255,255,255,.7)}
+  .day .tier{align-self:flex-start;margin-top:16px;padding:6px 12px;border-radius:999px;border:1px solid #333;font-size:13px;color:rgba(255,255,255,.7)}
+  .bonus-plate{margin-top:20px;background:#000;border:1px solid #2c2c2c;border-radius:20px;padding:18px 18px 18px 18px}
+  .bonus-plate b{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--grad);color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .bonus-plate p{margin-top:10px;color:#fff;font-size:16px}
+  @media (min-width:960px){.program{grid-template-columns:1fr 1fr;gap:16px}.day{padding:36px 36px}}
+
+  /* ---------- подарки ---------- */
+  .gifts{margin-top:40px;display:grid;gap:12px}
+  .gift{background:var(--card);border-radius:28px;padding:10px 14px 30px;display:flex;flex-direction:column;min-width:0}
+  .gift-media{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#111}
+  .gift-sale{display:grid;place-items:center;text-align:center;background:radial-gradient(120% 90% at 50% 110%,#3a0d14 0%,#111 60%)}
+  .gift-sale span{display:block;font-size:clamp(18px,2vw,24px);font-weight:600;color:rgba(255,255,255,.8);letter-spacing:-.01em}
+  .gift-sale b{display:block;margin-top:6px;font-size:clamp(56px,8vw,96px);line-height:1;font-weight:700;letter-spacing:-.06em}
+  .gift-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .gift-media img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+  .gift h3{margin:22px 12px 0;font-size:clamp(24px,2.4vw,30px);line-height:1.15;font-weight:600;letter-spacing:-.03em}
+  .gift .big{margin:22px 12px 0;font-size:clamp(48px,6vw,72px);line-height:1;font-weight:700;letter-spacing:-.05em}
+  .gift p{margin:12px 12px 0;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:var(--text)}
+  .gift .in{margin:14px 12px 0;align-self:flex-start;padding:6px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:500;color:var(--ink)}
+  .seats{margin:20px 12px 0}
+  .seats-bar{height:10px;border-radius:999px;background:var(--bg);overflow:hidden}
+  .seats-bar i{display:block;height:100%;width:40%;border-radius:999px;background:var(--grad)}
+  .seats-cap{margin-top:8px;display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+  .seats-cap span:last-child{color:var(--accent-ink)}
+  /* картинки-чаты с ИИ */
+  .chat{background:#0f0f0f;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px}
+  .msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.4}
+  .msg.me{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:6px}
+  .msg.ai{align-self:flex-start;background:#1f1f1f;color:rgba(255,255,255,.9);border-bottom-left-radius:6px}
+  .msg.ai b{color:#fff;font-weight:600}
+  .msg.ai p{margin:0;padding:0;font-size:14px;color:inherit}
+  .msg.ai p+p{margin-top:5px}
+  @media (max-width:859px){.gift-media.chat{aspect-ratio:auto;min-height:220px;padding:28px 18px}}
+  @media (min-width:860px){.gifts{grid-template-columns:1fr 1fr;gap:16px}.gift{padding:18px 18px 34px}.gift h3,.gift .big,.gift p,.gift .in,.seats{margin-left:16px;margin-right:16px}}
+
+  /* ---------- узнаёшь себя ---------- */
+  .pains{list-style:none;margin-top:40px;border-top:1px solid #262626}
+  .pains li{display:grid;grid-template-columns:48px 1fr;column-gap:16px;row-gap:8px;padding:26px 0;border-bottom:1px solid #262626}
+  .pains .n{grid-row:span 2;font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.2;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .pains h3{font-size:clamp(22px,2.4vw,30px);line-height:1.15;font-weight:600;letter-spacing:-.035em;color:#fff}
+  .pains p{font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:rgba(255,255,255,.68);max-width:640px}
+  @media (min-width:960px){.pains li{grid-template-columns:90px minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-items:baseline;padding:34px 0}.pains .n{grid-row:auto;font-size:28px}}
+
+  /* ---------- тарифы ---------- */
+  .plans{margin-top:40px;display:grid;gap:28px;max-width:1000px;margin-left:auto;margin-right:auto}
+  .plan{position:relative;background:#111;border:1px solid #262626;border-radius:28px;padding:30px 26px;display:flex;flex-direction:column}
+  .plan.best{background:linear-gradient(#111,#111) padding-box,var(--grad) border-box;border:2px solid transparent}
+  .plan-tag{position:absolute;top:-14px;left:26px;padding:7px 14px;border-radius:999px;background:var(--grad);color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .plan h3{font-size:clamp(22px,2vw,26px);line-height:1.2;font-weight:600;letter-spacing:-.03em;color:#fff}
+  .plan .cost{margin-top:14px;font-size:clamp(48px,6vw,68px);line-height:1;font-weight:700;letter-spacing:-.05em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .plan ul{list-style:none;margin:24px 0 28px;display:grid;gap:12px}
+  .plan li{position:relative;padding-left:32px;font-size:clamp(16px,1.3vw,18px);line-height:1.45;color:rgba(255,255,255,.85)}
+  .plan li::before{content:"";position:absolute;left:0;top:.15em;width:20px;height:20px;border-radius:50%;background:var(--grad)}
+  .plan li::after{content:"";position:absolute;left:7px;top:calc(.15em + 4px);width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .plan li.all{color:#fff;font-weight:600}
+  .plan .btn{margin-top:auto;padding:24px 20px}
+  @media (min-width:860px){.plans{grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}.plan{padding:40px 36px}.plan-tag{left:36px}}
+
+  /* ---------- гарантия ---------- */
+  .guarantee{max-width:900px;margin:0 auto;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;border:2px solid transparent;border-radius:32px;padding:36px 28px;text-align:center}
+  .guarantee .big{font-size:clamp(64px,10vw,120px);line-height:.95;font-weight:700;letter-spacing:-.06em}
+  .guarantee h2{margin:18px auto 0}
+  .guarantee p{margin:18px auto 0;max-width:640px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--text)}
+  @media (min-width:960px){.guarantee{padding:56px 64px}}
+
+  /* ---------- кто проводит ---------- */
+  .who{margin-top:24px;display:grid;gap:12px}
+  .mate{background:#111;border:1px solid #262626;border-radius:28px;padding:16px 16px 28px;display:flex;flex-direction:column;gap:12px;min-width:0}
+  .mate-media{border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:#1a1a1a}
+  .mate-media img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+  .mate h3{margin-top:8px;padding:0 10px;font-size:clamp(24px,2.3vw,30px);line-height:1.15;font-weight:600;letter-spacing:-.035em;color:#fff}
+  .mate-role{padding:0 10px;font-size:15px;font-weight:600;color:#ff5a5a}
+  .mate p{padding:0 10px;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:rgba(255,255,255,.72)}
+  .mate .stat{color:#fff;font-weight:600}
+  @media (min-width:860px){.who{grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}.mate{padding:20px 20px 36px}.mate h3,.mate p,.mate-role{padding:0 14px}}
+  .who .mate:first-child .mate-media{aspect-ratio:auto}
+
+  /* ---------- FAQ ---------- */
+  .faq{margin:36px auto 0;display:grid;gap:10px;max-width:900px}
+  .faq details{background:var(--card);border-radius:22px}
+  .faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 24px;font-size:clamp(17px,1.5vw,20px);font-weight:600;letter-spacing:-.02em;line-height:1.3}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg);position:relative;transition:transform .25s ease}
+  .faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ink);transform:translate(-50%,-50%)}
+  .faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+  .faq details[open] summary i{transform:rotate(45deg)}
+  .faq details p{padding:0 24px;font-size:16px;line-height:1.55;color:var(--text);max-width:760px}
+  .faq details p+p{margin-top:12px}
+  .faq details p:last-child{padding-bottom:24px}
+
+  /* ---------- финал ---------- */
+  .final{text-align:center;padding:88px 0 96px}
+  .final .when{font-size:clamp(56px,9vw,120px);line-height:.95;font-weight:700;letter-spacing:-.06em}
+  .final h2{margin:20px auto 0;color:#fff}
+
+  /* ---------- центр заголовков на компьютере ---------- */
+  @media (min-width:860px){section > .wrap > h2,section > .wrap > .lead{text-align:center;margin-left:auto;margin-right:auto}}
+
+  /* ---------- подвал ---------- */
+  footer{background:var(--dark);color:#fff;padding:40px 0 120px;border-top:1px solid #1f1f1f}
+  .f-top{display:flex;flex-direction:column;gap:20px;padding-bottom:32px;border-bottom:1px solid #262626}
+  .f-name{font-size:24px;font-weight:600;letter-spacing:-.03em}
+  .f-name span{display:block;margin-top:4px;font-size:15px;font-weight:400;color:rgba(255,255,255,.62);letter-spacing:0}
+  .f-tg{font-size:16px;color:rgba(255,255,255,.8)}
+  .f-tg a{color:var(--accent)}
+  .f-bottom{padding-top:28px;display:grid;gap:8px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.5)}
+  .f-bottom a{text-decoration:underline;text-underline-offset:3px}
+  .f-bottom a:hover{color:#fff}
+
+  /* ---------- липкая кнопка ---------- */
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.35));transform:translateY(120%);transition:transform .3s ease;pointer-events:none}
+  .sticky.on{transform:none}
+  .sticky .btn{pointer-events:auto;max-width:520px;margin:0 auto;display:flex;padding:20px;font-size:17px;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+
+  /* ---------- окно оплаты ---------- */
+  .modal{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);padding:0}
+  .modal.on{display:flex}
+  .sheet{position:relative;width:100%;max-width:520px;max-height:100dvh;overflow:auto;background:var(--card);border-radius:28px 28px 0 0;padding:28px 22px calc(24px + env(safe-area-inset-bottom))}
+  @media (min-width:640px){.modal{align-items:center;padding:24px}.sheet{border-radius:28px;padding:36px 34px}}
+  .sheet h3{font-size:26px;line-height:1.15;font-weight:600;letter-spacing:-.03em;padding-right:40px}
+  .sheet .sum{margin-top:6px;font-size:16px;color:var(--text)}
+  .sheet .sum b{color:var(--ink)}
+  .x{position:absolute;top:18px;right:18px;width:40px;height:40px;border:0;border-radius:50%;background:var(--bg);cursor:pointer;display:grid;place-items:center}
+  .x svg{width:18px;height:18px}
+  form{margin-top:22px;display:grid;gap:12px}
+  label.f span{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+  label.f span i{font-style:normal;color:var(--muted);font-weight:400}
+  input[type=text],input[type=email],input[type=tel]{width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fafafa;color:var(--ink);outline:none;transition:border-color .15s}
+  input:focus{border-color:var(--ink);background:#fff}
+  .chk{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:14px;line-height:1.45;color:var(--text);cursor:pointer}
+  .chk input{width:20px;height:20px;margin-top:1px;accent-color:var(--accent-ink);cursor:pointer}
+  .chk a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+  .chk em{font-style:normal;color:var(--muted)}
+  .err{display:none;font-size:14px;color:var(--accent-ink);font-weight:500}
+  .err.on{display:block}
+  .err a{text-decoration:underline}
+  .sheet .btn{margin-top:4px;padding:22px 20px}
+  .sheet .btn[disabled]{opacity:.6;cursor:wait}
+  .fine{font-size:13px;line-height:1.5;color:var(--muted)}
+  .fine a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
+  @media (min-width:640px){.btn{width:auto;padding:30px 64px;font-size:20px}.plan .btn,.sheet .btn{width:100%}}
+  @media (min-width:960px){section{padding:112px 0}}
+</style>
+</head>
+<body>
+
+<!-- ===================== 1. ПЕРВЫЙ ЭКРАН ===================== -->
+<div class="hero-shell">
+<header class="hero dark">
+  <div class="wrap">
+    <span class="badge">Новогодний марафон</span>
+    <ul class="facts">
+      <li class="fact"><span>Старт</span>22&nbsp;декабря</li>
+      <li class="fact"><span>Эфиры</span>4&nbsp;эфира со&nbsp;мной</li>
+      <li class="fact"><span>Вопросы</span>ответы на&nbsp;вопросы</li>
+      <li class="fact"><span>Разборы</span>личные 1&nbsp;на&nbsp;1</li>
+    </ul>
+    <h1>Демо-версия <span class="grad-text">флагманского Сопровождения</span></h1>
+    <p class="by">от&nbsp;Артёма Пак</p>
+    <p class="lead">Ты получишь обзор моей модели заработка от&nbsp;150.000₽ в&nbsp;месяц на&nbsp;продюсировании экспертов. Мне она приносит от&nbsp;500.000₽ каждый месяц, а&nbsp;за&nbsp;последние 2&nbsp;года больше 15&nbsp;млн&nbsp;₽.</p>
+    <div class="hero-stats">
+      <div><b>80&nbsp;млн&nbsp;₽</b><span>выручка проектов</span></div>
+      <div><b>15&nbsp;млн&nbsp;₽</b><span>лично заработал за&nbsp;2&nbsp;года</span></div>
+      <div><b>7&nbsp;лет</b><span>на&nbsp;удалёнке</span></div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#program">Посмотреть программу</a>
+    </div>
+    <p class="life-cap">Жизнь, которую мне дало продюсирование</p>
+  </div>
+  <div class="marquee" data-speed="50" aria-label="Фото Артёма">
+    <div class="marquee-track">
+      <img src="../life/l01.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l03.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l05.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l07.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l09.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l11.jpg" width="618" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l13.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l15.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l17.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l19.jpg" width="618" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l21.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l23.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l01.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l03.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l05.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l07.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l09.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l11.jpg" width="618" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l13.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l15.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l17.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l19.jpg" width="618" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l21.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l23.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    </div>
+    <div class="marquee-track rev">
+      <img src="../life/l02.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l04.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l06.jpg" width="1100" height="825" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l08.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l10.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l12.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l14.jpg" width="1100" height="825" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l16.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l18.jpg" width="1100" height="825" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l20.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l22.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l02.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l04.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l06.jpg" width="1100" height="825" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l08.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l10.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l12.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l14.jpg" width="1100" height="825" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l16.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l18.jpg" width="1100" height="825" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l20.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l22.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    </div>
+  </div>
+</header>
+</div>
+
+<main>
+
+<!-- ===================== 2. ВЫПЛАТЫ АРТЁМА ===================== -->
+<section id="payouts">
+  <div class="wrap">
+    <h2>Так выглядят выплаты моих проектов</h2>
+  </div>
+  <div class="marquee" data-speed="60" aria-label="Скрины выплат">
+    <div class="marquee-track">
+      <img class="pay" src="../payouts/v01.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v03.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v05.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v07.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v09.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v11.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v01.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v03.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v05.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v07.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v09.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v11.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    </div>
+    <div class="marquee-track rev">
+      <img class="pay" src="../payouts/v02.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v04.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v06.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v08.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v10.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v12.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v02.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v04.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v06.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v08.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v12.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    </div>
+  </div>
+  <p class="swipe">Листай вбок →</p>
+</section>
+
+<!-- ===================== 4. ПРОГРАММА ===================== -->
+<section id="program" class="dark">
+  <div class="wrap">
+    <h2>Тебя ждут <span class="grad-text">4 встречи</span> со&nbsp;мной</h2>
+    <p class="lead">Все эфиры начинаются в&nbsp;17:00 по&nbsp;Москве.</p>
+    <ol class="program">
+      <li class="day">
+        <div class="day-when"><b>22 декабря</b><span>вторник</span></div>
+        <h3>Прогноз, что&nbsp;будет с&nbsp;продюсированием в&nbsp;2027 году</h3>
+        <p>Почему этот год будет праймовым для&nbsp;всех продюсеров. Самые важные фишки, лайфхаки и&nbsp;секреты, которые я&nbsp;собрал за&nbsp;5 лет продюсирования и&nbsp;благодаря которым очень быстро вырос до&nbsp;того, что&nbsp;имею сейчас. И&nbsp;что&nbsp;нужно знать будущему продюсеру заранее, чтобы <strong>получать 150.000₽ каждый месяц</strong>.</p>
+      </li>
+      <li class="day">
+        <div class="day-when"><b>23 декабря</b><span>среда</span></div>
+        <h3>Моя отработанная на&nbsp;десятках проектов модель продюсирования</h3>
+        <p><strong>Разберём два моих проекта изнутри</strong>, чтобы ты&nbsp;понял, с&nbsp;какими проектами стоит работать в&nbsp;2027 году, а&nbsp;с&nbsp;какими нет. И&nbsp;как&nbsp;внедрить эту модель в&nbsp;свои будущие проекты на&nbsp;высшем уровне и&nbsp;без&nbsp;ошибок, чтобы она приносила твоему эксперту <strong>от&nbsp;1 млн ₽ продаж в&nbsp;месяц</strong>, а&nbsp;ты&nbsp;получал <strong>30–50% чистой прибыли</strong>.</p>
+        <div class="bonus-plate"><b>Бонус</b><p>Мой метод по&nbsp;взлому рилсов. <strong>Как один раз снять всего 5 рилсов</strong> и&nbsp;каждый день получать заявки на&nbsp;продукт эксперта, просмотры и&nbsp;подписчиков.</p></div>
+      </li>
+      <li class="day">
+        <div class="day-when"><b>24 декабря</b><span>четверг</span></div>
+        <h3>Как за&nbsp;неделю найти первый проект и&nbsp;дойти до&nbsp;первых денег</h3>
+        <p><strong>Пошаговый план, как&nbsp;найти эксперта</strong> и&nbsp;дойти до&nbsp;первых продаж у&nbsp;эксперта и&nbsp;до&nbsp;первых денег. И&nbsp;как&nbsp;мы&nbsp;проходим этот путь вместе с&nbsp;учениками в&nbsp;Сопровождении.</p>
+        <div class="bonus-plate"><b>Бонус</b><p>Новогодняя скидка для&nbsp;участников. В&nbsp;этот день ты&nbsp;сможешь <strong>зафиксировать за&nbsp;собой скидку 50.000₽</strong> на&nbsp;моё Сопровождение.</p></div>
+      </li>
+      <li class="day">
+        <div class="day-when"><b>26 декабря</b><span>суббота</span></div>
+        <h3>Разборы участников и&nbsp;ответы на&nbsp;вопросы</h3>
+        <p>Вживую разбираю все вопросы каждого участника: как&nbsp;тебе, исходя из&nbsp;нынешней ситуации в&nbsp;жизни, зайти в&nbsp;продюсирование и&nbsp;выйти на&nbsp;первые ощутимые результаты. По итогу каждый участник выйдет <strong>с&nbsp;конкретным планом</strong>, что&nbsp;и&nbsp;как&nbsp;делать, чтобы освоить продюсирование.</p>
+        <span class="tier">В&nbsp;тарифе за&nbsp;2.990₽</span>
+      </li>
+    </ol>
+    <div class="cta"><a class="btn" href="#plans">Выбрать формат участия</a></div>
+  </div>
+</section>
+
+<!-- ===================== 5. ПОДАРКИ ===================== -->
+<section id="gifts">
+  <div class="wrap">
+    <h2>Подарки под ёлку <span class="grad-text">каждому участнику</span></h2>
+    <div class="gifts">
+      <article class="gift">
+        <div class="gift-media gift-sale" role="img" aria-label="Скидка 50.000₽"><div><span>Скидка</span><b class="grad-text">−50.000₽</b></div></div>
+        <h3>Скидка на&nbsp;Сопровождение</h3>
+        <p>Скидка на&nbsp;моё флагманское Сопровождение, в&nbsp;котором я&nbsp;<strong>веду каждого ученика за&nbsp;руку</strong>: от&nbsp;освоения продюсирования до&nbsp;первого проекта и&nbsp;результата в&nbsp;нём.</p>
+        <div class="seats">
+          <div class="seats-bar" role="img" aria-label="Занято 4 из 10 мест"><i></i></div>
+          <div class="seats-cap"><span>Занято 4 из&nbsp;10 мест</span><span>осталось 6</span></div>
+        </div>
+      </article>
+      <article class="gift">
+        <div class="gift-media"><video src="../team/ilya.mp4" poster="../team/ilya-poster.jpg" muted loop playsinline preload="none" aria-label="Илья Краснянский"></video></div>
+        <h3>Личная диагностика</h3>
+        <p>Созвон 1 на&nbsp;1 с&nbsp;моим партнёром по&nbsp;проектам Ильёй, с&nbsp;которым мы&nbsp;сделали больше $1.000.000. Он поможет разобраться с&nbsp;продюсированием и&nbsp;<strong>построит индивидуальный план</strong>, как&nbsp;именно тебе из&nbsp;твоей жизненной ситуации освоить это направление и&nbsp;получить первый ощутимый результат.</p>
+      </article>
+      <article class="gift">
+        <div class="gift-media chat" aria-hidden="true">
+          <div class="msg me">Разбери эксперта: instagram.com/…</div>
+          <div class="msg ai"><p><b>Работать:</b> да, стоит ✅</p><p><b>Что уже есть:</b> блог, аудитория, курс</p><p><b>Что предложить:</b> запуск через марафон</p></div>
+        </div>
+        <h3>ИИ-агент для&nbsp;разбора эксперта: сразу поймёшь, стоит ли&nbsp;с&nbsp;ним работать</h3>
+        <p>Мой агент, обученный на&nbsp;моих материалах. Подскажет, <strong>нужно ли&nbsp;работать с&nbsp;этим экспертом</strong>. Если да, разберёт его и&nbsp;опишет, что&nbsp;у&nbsp;эксперта уже есть и&nbsp;что&nbsp;ему предложить, чтобы он&nbsp;захотел работать с&nbsp;тобой.</p>
+        <span class="in">В&nbsp;тарифе за&nbsp;2.990₽</span>
+      </article>
+      <article class="gift">
+        <div class="gift-media chat" aria-hidden="true">
+          <div class="msg me">Сценарий рилса для&nbsp;нутрициолога</div>
+          <div class="msg ai"><p><b>Хук:</b> «3&nbsp;продукта, которые ты&nbsp;ешь каждый день…»</p><p><b>Сцены:</b> 4&nbsp;кадра на&nbsp;30&nbsp;секунд</p><p><b>Призыв:</b> написать слово в&nbsp;директ</p></div>
+        </div>
+        <h3>ИИ-агент для&nbsp;сценариев рилсов, которые приводят клиентов эксперту</h3>
+        <p>Агент <strong>обучен на&nbsp;1000 сценариев</strong>. Поможет по&nbsp;моим шаблонам собрать рилс, который приносит просмотры, подписчиков и&nbsp;заявки на&nbsp;продукт эксперта.</p>
+        <span class="in">В&nbsp;тарифе за&nbsp;2.990₽</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6. УЗНАЁШЬ СЕБЯ ===================== -->
+<section id="you" class="dark">
+  <div class="wrap">
+    <h2>Узнаёшь себя?</h2>
+    <p class="lead">Марафон для&nbsp;тебя, если хотя бы&nbsp;один пункт про тебя</p>
+    <ol class="pains">
+      <li><span class="n">01</span><h3>Ты полный новичок, работаешь в&nbsp;найме или&nbsp;где-то учишься</h3><p>Хочешь <strong>выйти на&nbsp;удалёнку</strong> и&nbsp;освоить востребованную онлайн-профессию.</p></li>
+      <li><span class="n">02</span><h3>Уже пробовал что-то в&nbsp;онлайне</h3><p>SMM, таргет, дизайн, монтаж, ассистент или&nbsp;что-то другое. Плюс-минус понимаешь, как&nbsp;устроены маркетинг и&nbsp;продажи, но&nbsp;получаешь не&nbsp;те деньги, которые хочешь, не&nbsp;видишь роста и&nbsp;хочешь <strong>переквалифицироваться в&nbsp;продюсера</strong>.</p></li>
+      <li><span class="n">03</span><h3>Слышал про продюсирование, но&nbsp;не&nbsp;можешь начать</h3><p>Или уже пробовал, но&nbsp;не&nbsp;понимаешь путь. Получишь <strong>конкретный план действий от&nbsp;А&nbsp;до&nbsp;Я</strong>: что&nbsp;нужно знать продюсеру, чтобы как&nbsp;можно быстрее начать и&nbsp;увидеть первый результат.</p></li>
+      <li><span class="n">04</span><h3>Боишься, что&nbsp;не&nbsp;получится</h3><p>Кажется, что&nbsp;всё очень сложно и&nbsp;ты&nbsp;не&nbsp;разберёшься с&nbsp;маркетингом, продажами или&nbsp;техническими вещами. Покажу, что&nbsp;<strong>всё это можно освоить</strong>, если приложить усилия и&nbsp;идти по&nbsp;чёткому и&nbsp;понятному плану, и&nbsp;закрою все твои вопросы.</p></li>
+      <li><span class="n">05</span><h3>Уже обжёгся на&nbsp;курсах</h3><p>Уже покупал обучение, но&nbsp;так и&nbsp;не&nbsp;получил результат, который хотел. Здесь ты&nbsp;чётко увидишь, как&nbsp;работает модель, сам всё пощупаешь и&nbsp;<strong>решишь, нужно ли&nbsp;тебе работать со&nbsp;мной дальше</strong>. Если модель не&nbsp;подойдёт, просто заберёшь конкретный план действий и&nbsp;пойдёшь двигаться самостоятельно.</p></li>
+      <li><span class="n">06</span><h3>Хочешь быстрее освоить удалённую профессию и&nbsp;работать из&nbsp;любой точки</h3><p>Как продюсер я&nbsp;<strong>ни разу в&nbsp;жизни не&nbsp;был в&nbsp;офисе</strong> и&nbsp;не&nbsp;был привязан к&nbsp;месту. Работаю с&nbsp;ноутбука или&nbsp;телефона, мне достаточно интернета, и&nbsp;постоянно путешествую из&nbsp;одной страны в&nbsp;другую.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== 7. ВЫПЛАТЫ УЧЕНИКОВ ===================== -->
+<section id="students">
+  <div class="wrap">
+    <h2>Так выглядят выплаты людей, которые работают по&nbsp;моей модели</h2>
+    <p class="lead">Скрины от&nbsp;учеников и&nbsp;ребят, которые запускали проекты по&nbsp;моей схеме</p>
+  </div>
+  <div class="marquee" data-speed="60" aria-label="Скрины выплат учеников">
+    <div class="marquee-track">
+      <img class="stu" src="../students/s54.jpg" width="900" height="676" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s76.jpg?v=2" width="422" height="144" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s64.jpg?v=2" width="448" height="234" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s72.jpg?v=2" width="348" height="190" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s73.jpg?v=2" width="348" height="190" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s62.jpg" width="900" height="612" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s54.jpg" width="900" height="676" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s76.jpg?v=2" width="422" height="144" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s64.jpg?v=2" width="448" height="234" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s72.jpg?v=2" width="348" height="190" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s73.jpg?v=2" width="348" height="190" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s62.jpg" width="900" height="612" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    </div>
+    <div class="marquee-track rev">
+      <img class="stu" src="../students/s77.jpg?v=2" width="1382" height="420" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s53.jpg" width="1290" height="945" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s65.jpg?v=2" width="348" height="190" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s56.jpg" width="590" height="266" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s58.jpg?v=2" width="416" height="250" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s66.jpg?v=2" width="348" height="190" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s77.jpg?v=2" width="1382" height="420" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s53.jpg" width="1290" height="945" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s65.jpg?v=2" width="348" height="190" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s56.jpg" width="590" height="266" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s58.jpg?v=2" width="416" height="250" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s66.jpg?v=2" width="348" height="190" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    </div>
+    <div class="marquee-track">
+      <img class="stu" src="../students/s75.jpg?v=2" width="444" height="268" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s52.jpg" width="1290" height="933" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s71.jpg?v=2" width="348" height="190" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s55.jpg" width="590" height="283" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s60.jpg?v=2" width="338" height="124" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s63.jpg" width="900" height="434" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s75.jpg?v=2" width="444" height="268" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s52.jpg" width="1290" height="933" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s71.jpg?v=2" width="348" height="190" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s55.jpg" width="590" height="283" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s60.jpg?v=2" width="338" height="124" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s63.jpg" width="900" height="434" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    </div>
+    <div class="marquee-track rev">
+      <img class="stu" src="../students/s49.jpg?v=2" width="567" height="180" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s59.jpg?v=2" width="388" height="230" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s67.jpg?v=2" width="348" height="190" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s57.jpg" width="900" height="294" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s61.jpg" width="900" height="638" alt="Выплата ученика" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s49.jpg?v=2" width="567" height="180" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s59.jpg?v=2" width="388" height="230" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s67.jpg?v=2" width="348" height="190" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s57.jpg" width="900" height="294" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="stu" src="../students/s61.jpg" width="900" height="638" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="note" style="margin-top:20px;text-align:center">Это личные результаты учеников, а&nbsp;не&nbsp;обещание дохода. Результаты и&nbsp;сроки у&nbsp;каждого свои.</p>
+  </div>
+</section>
+
+<!-- ===================== 8. ТАРИФЫ ===================== -->
+<section id="plans" class="dark">
+  <div class="wrap">
+    <h2>Выбери формат участия</h2>
+    <div class="plans">
+      <article class="plan">
+        <h3>3 эфира</h3>
+        <div class="cost">990₽</div>
+        <ul>
+          <li>3 живых эфира 22, 23 и&nbsp;24 декабря</li>
+          <li>Бонус: мой метод по&nbsp;взлому рилсов</li>
+          <li>Личная диагностика 1 на&nbsp;1 с&nbsp;Ильёй</li>
+          <li>Скидка 50.000₽ на&nbsp;Сопровождение</li>
+        </ul>
+        <button class="btn" type="button" data-buy="990">Участвовать за&nbsp;990₽</button>
+      </article>
+      <article class="plan best">
+        <span class="plan-tag">Больше пользы</span>
+        <h3>3 эфира + ИИ-агенты + зум-разбор</h3>
+        <div class="cost">2.990₽</div>
+        <ul>
+          <li class="all">Всё из&nbsp;тарифа за&nbsp;990₽</li>
+          <li>Записи всех эфиров</li>
+          <li>ИИ-агент для&nbsp;разбора эксперта: поймёшь, стоит ли&nbsp;с&nbsp;ним работать и&nbsp;что&nbsp;ему предложить</li>
+          <li>ИИ-агент для&nbsp;сценариев рилсов, обученный на&nbsp;1000 сценариев</li>
+          <li>Зум 26 декабря: разборы участников и&nbsp;ответы на&nbsp;вопросы</li>
+        </ul>
+        <button class="btn" type="button" data-buy="2990">Участвовать за&nbsp;2.990₽</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 9. ГАРАНТИЯ ===================== -->
+<section id="guarantee">
+  <div class="wrap">
+    <div class="guarantee">
+      <div class="big grad-text">100%</div>
+      <h2>Не понравится, верну деньги</h2>
+      <p>Приходи на&nbsp;первый эфир 22 декабря. Если поймёшь, что&nbsp;это не&nbsp;твоё, напиши мне в&nbsp;личку до&nbsp;конца 23 декабря, и&nbsp;я&nbsp;<strong>верну 100% оплаты</strong>. Без объяснений.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10. КТО ПРОВОДИТ ===================== -->
+<section id="who" class="dark">
+  <div class="wrap">
+    <h2>Кто проводит марафон</h2>
+  </div>
+  <div class="marquee" data-speed="50" aria-label="Фото Артёма">
+    <div class="marquee-track">
+      <img src="../life/l01.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l03.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l05.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l07.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l09.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l11.jpg" width="618" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l13.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l15.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l17.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l19.jpg" width="618" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l21.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l23.jpg" width="825" height="1100" alt="Жизнь Артёма" loading="lazy" decoding="async">
+      <img src="../life/l01.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l03.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l05.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l07.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l09.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l11.jpg" width="618" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l13.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l15.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l17.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l19.jpg" width="618" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l21.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img src="../life/l23.jpg" width="825" height="1100" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="who">
+      <article class="mate">
+        <h3>Артём Пак</h3>
+        <p class="mate-role">Ведёт все эфиры</p>
+        <p class="stat">Продюсер онлайн-экспертов: 15 млн ₽ лично заработал за&nbsp;16 месяцев, а&nbsp;мои проекты сделали 80 млн ₽ выручки.</p>
+        <p>Мне 24, я&nbsp;из&nbsp;маленького города Костанай в&nbsp;Казахстане. Зарабатываю в&nbsp;онлайне с&nbsp;17 лет: пробовал услуги маркетинга, автоворонки, монтаж, дизайн, арбитраж и&nbsp;SMM. <strong>Свободу и&nbsp;деньги мне дало только продюсирование</strong>.</p>
+        <p>Всем этим занимался параллельно с&nbsp;учёбой на&nbsp;программиста в&nbsp;Екатеринбурге и&nbsp;жил в&nbsp;съёмной однушке с&nbsp;тремя друзьями. <strong>Сейчас живу на&nbsp;Бали</strong> и&nbsp;постоянно путешествую.</p>
+      </article>
+      <article class="mate">
+        <div class="mate-media"><img src="../team/ilya-2.jpg" alt="Илья Краснянский" loading="lazy" decoding="async"></div>
+        <h3>Илья Краснянский</h3>
+        <p class="mate-role">Мой партнёр, стратег и&nbsp;продюсер</p>
+        <p>Вместе мы&nbsp;сделали в&nbsp;проектах больше $1.000.000. Системный, следит за&nbsp;каждой цифрой проекта и&nbsp;умеет вести переговоры. <strong>Создал наш метод поиска экспертов через ИИ</strong>. Больше 5 лет в&nbsp;продюсировании и&nbsp;инфобизнесе.</p>
+        <p>На марафоне проводит личные диагностики 1 на&nbsp;1.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 11. FAQ ===================== -->
+<section id="faq">
+  <div class="wrap">
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <details><summary>Продюсер экспертов, что&nbsp;это за&nbsp;профессия? Это не&nbsp;очередная схема, которая уже устарела?<i></i></summary>
+        <p>Продюсер помогает эксперту или&nbsp;блогеру превратить аудиторию в&nbsp;продажи его собственного продукта и&nbsp;получает процент с&nbsp;продаж по&nbsp;договору. Схемой это было бы, если бы&nbsp;кто-то платил вперёд. Здесь эксперт ничего не&nbsp;платит заранее, а&nbsp;продюсер зарабатывает, только когда у&nbsp;эксперта идут продажи.</p>
+        <p>И&nbsp;сейчас эта профессия нужна как&nbsp;никогда. С&nbsp;1 января 2027 года в&nbsp;России <strong>запрещают рекламу в&nbsp;Telegram и&nbsp;YouTube</strong>, а&nbsp;в&nbsp;Instagram* её запретили ещё раньше. Большинство блогеров жили на&nbsp;рекламе чужих бизнесов. Теперь им остаётся одно: продавать свои продукты, от&nbsp;онлайн-обучения до&nbsp;косметики и&nbsp;одежды.</p>
+        <p>Аудитория у&nbsp;них уже есть, а&nbsp;как&nbsp;превратить её в&nbsp;продажи, они не&nbsp;знают. Это и&nbsp;есть работа продюсера, и&nbsp;она нужна в&nbsp;любой нише.</p></details>
+      <details><summary>У&nbsp;меня нет опыта в&nbsp;маркетинге и&nbsp;продажах. Я&nbsp;точно разберусь?<i></i></summary>
+        <p>Да. Я&nbsp;сам начинал без&nbsp;маркетингового образования, параллельно с&nbsp;учёбой на&nbsp;программиста. На эфирах разберём всё по&nbsp;шагам: как&nbsp;устроена модель, где искать эксперта и&nbsp;как&nbsp;дойти до&nbsp;первых продаж.</p>
+        <p>Рутину вроде поиска экспертов, сообщений и&nbsp;сценариев рилсов уже делают ИИ-агенты, поэтому разобраться сейчас проще, чем когда-либо.</p></details>
+      <details><summary>Я&nbsp;работаю или&nbsp;учусь. Успею смотреть эфиры и&nbsp;во&nbsp;всём разобраться?<i></i></summary>
+        <p>Да. Марафон занимает 3 эфира, по&nbsp;одному в&nbsp;день. Если не&nbsp;успеешь вживую, в&nbsp;тарифе за&nbsp;2.990₽ есть записи всех эфиров: они придут в&nbsp;тот же&nbsp;вечер и&nbsp;останутся у&nbsp;тебя.</p>
+        <p>Само продюсирование тоже можно совмещать: по&nbsp;моей модели можно <strong>работать 3–4 часа в&nbsp;день</strong>. А&nbsp;когда полностью уйдёшь в&nbsp;продюсирование, сможешь уделять ему больше времени и&nbsp;зарабатывать больше. Я&nbsp;сам начинал параллельно с&nbsp;учёбой и&nbsp;изучал всё ночами.</p></details>
+      <details><summary>Продюсеров сейчас много. Я&nbsp;не&nbsp;опоздал, ниша не&nbsp;занята?<i></i></summary>
+        <p>Нет, наоборот, <strong>сейчас лучший момент</strong>. С&nbsp;1 января тысячи блогеров теряют доход с&nbsp;рекламы и&nbsp;будут искать, кто поможет им запустить свой продукт.</p>
+        <p>Экспертов, которым нужен продюсер, намного больше, чем продюсеров, которые умеют работать с&nbsp;ИИ-агентами. Кто зайдёт в&nbsp;профессию сейчас, первым соберёт себе экспертов, пока остальные думают.</p></details>
+      <details><summary>У&nbsp;меня нет кейсов и&nbsp;портфолио. Эксперт вообще будет со&nbsp;мной работать?<i></i></summary>
+        <p>Да. Эксперт смотрит не&nbsp;на&nbsp;портфолио, а&nbsp;на&nbsp;то, как&nbsp;ты&nbsp;поможешь ему заработать больше. Ты приходишь со&nbsp;стратегией под его блог: что&nbsp;продавать и&nbsp;как&nbsp;привести покупателей.</p>
+        <p>К&nbsp;тому же&nbsp;продюсер чаще всего работает за&nbsp;процент от&nbsp;продаж, то есть за&nbsp;результат. Эксперт ничего не&nbsp;теряет, поэтому легко соглашается начать работу <strong>за&nbsp;20–50% от&nbsp;чистой прибыли</strong>.</p>
+        <p>Эксперт с&nbsp;большим блогом для&nbsp;старта вообще не&nbsp;нужен. Достаточно работать с&nbsp;экспертом <strong>от&nbsp;5.000 подписчиков</strong>: уже с&nbsp;ним можно получать продажи, а&nbsp;дальше наращивать объёмы. Как найти такого эксперта и&nbsp;дойти до&nbsp;первых денег, разберём на&nbsp;эфире 24 декабря.</p></details>
+      <details><summary>Чем тариф за&nbsp;990₽ отличается от&nbsp;тарифа за&nbsp;2.990₽?<i></i></summary>
+        <p>За 990₽ ты&nbsp;получаешь 3 живых эфира, личную диагностику и&nbsp;скидку 50.000₽ на&nbsp;Сопровождение. За 2.990₽ к&nbsp;этому добавляются записи всех эфиров, два ИИ-агента и&nbsp;зум 26 декабря, где я&nbsp;разбираю вопросы участников.</p></details>
+      <details><summary>На эфирах мне будут что-то впаривать?<i></i></summary>
+        <p>Нет. Все эфиры про пользу: прогноз на&nbsp;2027 год, моя модель на&nbsp;примере двух проектов и&nbsp;пошаговый план до&nbsp;первых денег.</p>
+        <p>На третьем эфире я&nbsp;расскажу про Сопровождение. Если захочешь узнать больше, запишешься на&nbsp;диагностику. <strong>Покупать не&nbsp;обязательно.</strong></p></details>
+      <details><summary>А&nbsp;если марафон мне не&nbsp;понравится, ты&nbsp;вернёшь деньги?<i></i></summary>
+        <p>Напиши мне в&nbsp;личку до&nbsp;конца 23 декабря, и&nbsp;я&nbsp;<strong>верну 100% оплаты</strong>. Без анкет и&nbsp;объяснений.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 12. ФИНАЛ ===================== -->
+<section class="final dark" id="final">
+  <div class="wrap">
+    <div class="when grad-text">22 декабря</div>
+    <h2>Встретимся на&nbsp;первом эфире в&nbsp;17:00 по&nbsp;Москве</h2>
+    <div class="cta"><a class="btn" href="#plans">Забрать место</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-name">Артём Пак<span>Новогодний марафон по&nbsp;продюсированию</span></div>
+      <div class="f-tg">Написать мне в&nbsp;Telegram: <a href="https://t.me/andzen200" target="_blank" rel="noopener">@andzen200</a></div>
+    </div>
+    <div class="f-bottom">
+      <p>Результаты и&nbsp;сроки у&nbsp;каждого свои и&nbsp;зависят от&nbsp;твоих действий. Суммы дохода на&nbsp;странице — примеры и&nbsp;ориентир, а&nbsp;не&nbsp;гарантия заработка.</p>
+      <p>Услуги оказывает ИП Нижевясова Анна Станиславовна · ИНН 690503942107 · ОГРНИП 321695200039136 · <a href="mailto:mg.ananizh@gmail.com">mg.ananizh@gmail.com</a></p>
+      <p><a href="../docs/offer-marathon.html">Договор-оферта марафона</a> · <a href="../docs/privacy.html">Политика обработки персональных данных</a> · <a href="../docs/terms.html">Пользовательское соглашение</a> · <a href="../docs/consent.html">Согласие на&nbsp;обработку данных</a> · <a href="../docs/consent-ads.html">Согласие на&nbsp;рассылки</a></p>
+      <p>* Instagram принадлежит компании Meta, признанной экстремистской организацией и&nbsp;запрещённой в&nbsp;РФ.</p>
+      <p>© 2026</p>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><button class="btn" type="button" data-buy="990">Забрать место за&nbsp;990₽</button></div>
+
+<!-- ===================== ОКНО ОПЛАТЫ ===================== -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="sheet">
+    <button class="x" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h3 id="m-title">Участие в&nbsp;марафоне</h3>
+    <p class="sum">Тариф «<span id="m-plan"></span>» · <b id="m-price"></b></p>
+    <form id="pay-form" novalidate>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <label class="f"><span>Имя</span><input type="text" name="name" autocomplete="name" required></label>
+      <label class="f"><span>Электронная почта <i>— на&nbsp;неё придёт чек</i></span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+      <label class="f"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
+      <label class="f"><span>Telegram <i>— необязательно</i></span><input type="text" name="telegram" placeholder="@username" autocapitalize="off" spellcheck="false"></label>
+      <label class="chk"><input type="checkbox" name="offer" required><span>Мне есть 18 лет. Я&nbsp;ознакомлен(а) и&nbsp;согласен(на) с <a href="../docs/offer-marathon.html" target="_blank">Договором-офертой марафона</a>, включая порядок возврата, и&nbsp;принимаю <a href="../docs/terms.html" target="_blank">Пользовательское соглашение</a></span></label>
+      <label class="chk"><input type="checkbox" name="pd" required><span>Даю <a href="../docs/consent.html" target="_blank">согласие на&nbsp;обработку персональных данных</a> на&nbsp;условиях <a href="../docs/privacy.html" target="_blank">Политики</a></span></label>
+      <label class="chk"><input type="checkbox" name="ads"><span>Согласен(на) получать <a href="../docs/consent-ads.html" target="_blank">рекламные и&nbsp;информационные сообщения</a> <em>— необязательно</em></span></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit" id="pay-btn">Перейти к&nbsp;оплате</button>
+      <p class="fine">Оплата проходит на&nbsp;платформе GetPlatinum: картой или&nbsp;через СБП. После оплаты придёт ссылка на&nbsp;закрытый канал марафона. Доход не&nbsp;гарантируется: результат зависит от&nbsp;твоих действий.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+  // ===== Оплата через посредника (Cloudflare Worker, код в tools/marathon-pay-worker.js) =====
+  // Сюда вставляется адрес воркера после его запуска, например "https://marathon-pay.<аккаунт>.workers.dev"
+  const PAY_API = "";
+  // Заявки дублируются в ту же Google-таблицу, что и на страницах сопровождения
+  const LEADS_URL = "https://script.google.com/macros/s/AKfycbw2cK2Ft41e00yN6pBgxbsYf9T7wutpScTg8iwdU9JLA2faThGg74oEWi28xpsg3IAS/exec";
+  const PLANS = {
+    "990":  {name: "3 эфира", price: "990₽"},
+    "2990": {name: "3 эфира + ИИ-агенты + зум-разбор", price: "2.990₽"}
+  };
+
+  const modal = document.getElementById('modal'), f = document.getElementById('pay-form'),
+        err = document.getElementById('err'), payBtn = document.getElementById('pay-btn');
+  let plan = "990", lastFocus = null;
+
+  function openModal(p){
+    plan = PLANS[p] ? p : "990";
+    document.getElementById('m-plan').textContent = PLANS[plan].name;
+    document.getElementById('m-price').textContent = PLANS[plan].price;
+    err.classList.remove('on');
+    lastFocus = document.activeElement;
+    modal.classList.add('on'); document.body.style.overflow = 'hidden';
+    setTimeout(() => f.name.focus(), 50);
+  }
+  function closeModal(){
+    modal.classList.remove('on'); document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => openModal(b.dataset.buy)));
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close]')) closeModal(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('on')) closeModal(); });
+
+  const tgFallback = 'напиши мне в Telegram: <a href="https://t.me/andzen200" target="_blank" rel="noopener">@andzen200</a>';
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msgs = [];
+    if (!f.name.value.trim()) msgs.push('укажи имя');
+    if (!f.email.validity.valid || !f.email.value) msgs.push('проверь почту');
+    if (f.phone.value.replace(/\D/g,'').length < 10) msgs.push('проверь телефон');
+    if (!f.offer.checked) msgs.push('прими условия оферты');
+    if (!f.pd.checked) msgs.push('дай согласие на обработку данных');
+    if (msgs.length) { err.textContent = 'Чтобы продолжить: ' + msgs.join(', ') + '.'; err.classList.add('on'); return; }
+    err.classList.remove('on');
+    if (f.website.value) return; // бот
+
+    const lead = {tariff: 'Марафон: ' + PLANS[plan].name + ' (' + PLANS[plan].price + ')', name: f.name.value.trim(), email: f.email.value.trim(),
+      phone: f.phone.value.trim(), telegram: f.telegram.value.trim(), offer: f.offer.checked, pd: f.pd.checked, ads: f.ads.checked,
+      page: location.pathname, docs: 'offer-marathon 15.12.2026', hp: ''};
+    if (LEADS_URL) { try { fetch(LEADS_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(lead)}); } catch (_) {} }
+
+    if (!PAY_API) { err.innerHTML = 'Заявка получена. Оплата откроется совсем скоро, а пока ' + tgFallback; err.classList.add('on'); return; }
+    payBtn.disabled = true; payBtn.textContent = 'Открываю оплату…';
+    try {
+      const r = await fetch(PAY_API, {method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({plan, name: lead.name, email: lead.email, phone: lead.phone, telegram: lead.telegram})});
+      const data = await r.json();
+      if (data.url) { location.href = data.url; return; }
+      throw new Error(data.error || 'no url');
+    } catch (_) {
+      err.innerHTML = 'Не получилось открыть оплату. Попробуй ещё раз через минуту или ' + tgFallback; err.classList.add('on');
+      payBtn.disabled = false; payBtn.textContent = 'Перейти к оплате';
+    }
+  });
+
+  // Липкая кнопка: появляется после первого экрана, прячется на тарифах и в подвале
+  (function(){
+    const s = document.getElementById('sticky'), hero = document.querySelector('.hero'),
+          hide = [document.getElementById('plans'), document.querySelector('footer'), document.getElementById('final')];
+    let heroVis = true; const vis = new Set();
+    const upd = () => s.classList.toggle('on', !heroVis && vis.size === 0);
+    new IntersectionObserver(([e]) => { heroVis = e.isIntersecting; upd(); }).observe(hero);
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); upd(); });
+    hide.forEach(el => el && io.observe(el));
+  })();
+
+  // Видео Ильи играет, только когда карточка на экране
+  document.querySelectorAll('.gift video').forEach(v => {
+    new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(()=>{}) : v.pause(); }, {threshold:.3}).observe(v);
+  });
+
+  // Ленты крутятся только когда видны; скорость одинаковая на любом экране
+  document.querySelectorAll('.marquee').forEach(m => {
+    new IntersectionObserver(([e]) => m.classList.toggle('off', !e.isIntersecting), {rootMargin: '200px 0px'}).observe(m);
+  });
+  function setMarqueeSpeed(){
+    document.querySelectorAll('.marquee').forEach(m => {
+      const v = +m.dataset.speed || 50;
+      m.querySelectorAll('.marquee-track').forEach(t => t.style.animationDuration = (t.scrollWidth / 2 / v) + 's');
+    });
+  }
+  setMarqueeSpeed(); addEventListener('resize', setMarqueeSpeed); addEventListener('load', setMarqueeSpeed);
+</script>
+</body>
+</html>
