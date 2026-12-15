@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="56" viewBox="0 0 200 56">
+<defs>
+<radialGradient id="r" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fff2f0"/><stop offset=".35" stop-color="#ff5a4e"/><stop offset="1" stop-color="#c9142c"/></radialGradient>
+<radialGradient id="y" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffd257"/><stop offset="1" stop-color="#e59a12"/></radialGradient>
+<radialGradient id="g" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#effff5"/><stop offset=".35" stop-color="#4fe39a"/><stop offset="1" stop-color="#12935a"/></radialGradient>
+<radialGradient id="b" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#f0f7ff"/><stop offset=".35" stop-color="#62b0ff"/><stop offset="1" stop-color="#1c63d6"/></radialGradient>
+<filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<style>
+.l{animation:t 3s ease-in-out infinite}.a{animation-delay:-.75s}.c{animation-delay:-1.5s}.d{animation-delay:-2.25s}
+@keyframes t{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.l{animation:none}}
+</style>
+<path d="M0 6 Q50 30 100 6 Q150 30 200 6" fill="none" stroke="#3b3b3b" stroke-width="1.5"/>
+<g class="l"><ellipse cx="25" cy="31" rx="9" ry="11" fill="#ff3b3b" opacity=".55" filter="url(#glow)"/><rect x="21.5" y="14.5" width="7" height="6" rx="1.5" fill="#6b6b6b"/><ellipse cx="25" cy="29" rx="5.5" ry="8" fill="url(#r)"/></g>
+<g class="l a"><ellipse cx="75" cy="31" rx="9" ry="11" fill="#ffc23d" opacity=".55" filter="url(#glow)"/><rect x="71.5" y="14.5" width="7" height="6" rx="1.5" fill="#6b6b6b"/><ellipse cx="75" cy="29" rx="5.5" ry="8" fill="url(#y)"/></g>
+<g class="l c"><ellipse cx="125" cy="31" rx="9" ry="11" fill="#3ddc84" opacity=".55" filter="url(#glow)"/><rect x="121.5" y="14.5" width="7" height="6" rx="1.5" fill="#6b6b6b"/><ellipse cx="125" cy="29" rx="5.5" ry="8" fill="url(#g)"/></g>
+<g class="l d"><ellipse cx="175" cy="31" rx="9" ry="11" fill="#4da3ff" opacity=".55" filter="url(#glow)"/><rect x="171.5" y="14.5" width="7" height="6" rx="1.5" fill="#6b6b6b"/><ellipse cx="175" cy="29" rx="5.5" ry="8" fill="url(#b)"/></g>
+</svg>

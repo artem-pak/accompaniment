@@ -51,12 +51,13 @@
   .hero{--h1:clamp(34px,8.6vw,64px);position:relative;overflow:hidden;border-radius:0 0 clamp(28px,4vw,56px) clamp(28px,4vw,56px);padding:24px 0 0;text-align:center}
   .badge{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#1b1b1b;border:1px solid #2c2c2c;font-size:15px;font-weight:600;color:#fff}
   .badge::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--grad)}
-  .facts{list-style:none;margin:14px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:520px}
-  .facts .fact{justify-content:center}
-  @media (max-width:479px){.facts{grid-template-columns:1fr 1fr;max-width:400px}.facts .fact:nth-child(n){justify-self:stretch;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;border-radius:16px;font-size:14px;white-space:nowrap}.fact span{font-size:11px}}
-  .fact{display:inline-flex;align-items:baseline;gap:6px;padding:7px 13px;border-radius:999px;background:#141414;border:1px solid #262626;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}
-  .fact span{font-size:12px;font-weight:500;color:rgba(255,255,255,.5)}
-  .hero{padding:28px 0 56px}
+  .facts{list-style:none;margin:18px auto 0;max-width:720px;display:grid;grid-template-columns:repeat(4,1fr);background:#101010;border:1px solid #232323;border-radius:22px;overflow:hidden}
+  .fact{padding:14px 10px 13px;text-align:center;display:flex;flex-direction:column;gap:3px;justify-content:center}
+  .fact + .fact{border-left:1px solid #232323}
+  .fact b{font-size:17px;font-weight:700;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+  .fact span{font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.55)}
+  @media (max-width:639px){.facts{grid-template-columns:1fr 1fr;max-width:420px}.fact:nth-child(3){border-left:0}.fact:nth-child(n+3){border-top:1px solid #232323}.fact b{font-size:16px}}
+  .hero{padding:64px 0 56px}
   .hero h1{margin:28px auto 0;max-width:900px;font-size:var(--h1);line-height:1.02;font-weight:600;letter-spacing:-.05em}
   .by{margin-top:12px;font-size:clamp(18px,1.8vw,22px);font-weight:500;color:rgba(255,255,255,.7)}
   .hero .lead{margin:20px auto 0}
@@ -67,7 +68,15 @@
   .hero .cta{margin-top:32px}
   .life-cap{margin-top:56px;font-size:clamp(20px,2.4vw,30px);font-weight:600;letter-spacing:-.03em}
   .hero .marquee{margin-top:24px}
-  @media (min-width:960px){.hero{--h1:clamp(44px,4.4vw,64px);padding:36px 0 72px}}
+  @media (min-width:960px){.hero{--h1:clamp(44px,4.4vw,64px);padding:72px 0 72px}}
+
+  /* ---------- новогоднее: гирлянды и снег ---------- */
+  .dark,.hero,.final{position:relative}
+  .garland{position:absolute;left:0;right:0;top:0;height:56px;background:url("garland.svg") repeat-x 0 0/200px 56px;pointer-events:none;z-index:2}
+  .snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .hero .wrap,.hero .marquee,.final .wrap{position:relative;z-index:1}
+  section.dark:not(.final){padding-top:96px}
+  @media (min-width:960px){section.dark:not(.final){padding-top:128px}}
 
   /* ---------- бегущие ленты ---------- */
   .marquee{margin-top:40px;overflow:hidden}
@@ -287,13 +296,15 @@
 <!-- ===================== 1. ПЕРВЫЙ ЭКРАН ===================== -->
 <div class="hero-shell">
 <header class="hero dark">
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <div class="garland" aria-hidden="true"></div>
   <div class="wrap">
     <span class="badge">Новогодний марафон</span>
     <ul class="facts">
-      <li class="fact"><span>Старт</span>22&nbsp;декабря</li>
-      <li class="fact"><span>Эфиры</span>4&nbsp;эфира со&nbsp;мной</li>
-      <li class="fact"><span>Вопросы</span>ответы на&nbsp;вопросы</li>
-      <li class="fact"><span>Разборы</span>личные 1&nbsp;на&nbsp;1</li>
+      <li class="fact"><b>22&nbsp;декабря</b><span>старт марафона</span></li>
+      <li class="fact"><b>4&nbsp;эфира</b><span>со&nbsp;мной вживую</span></li>
+      <li class="fact"><b>Ответы</b><span>на&nbsp;твои вопросы</span></li>
+      <li class="fact"><b>1&nbsp;на&nbsp;1</b><span>личные разборы</span></li>
     </ul>
     <h1><span class="nb">Демо-версия</span> <span class="grad-text">флагманского Сопровождения</span></h1>
     <p class="by">от&nbsp;Артёма Пак</p>
@@ -404,6 +415,7 @@
 
 <!-- ===================== 4. ПРОГРАММА ===================== -->
 <section id="program" class="dark">
+  <div class="garland" aria-hidden="true"></div>
   <div class="wrap">
     <h2>Тебя ждут <span class="grad-text">4&nbsp;встречи</span> со&nbsp;мной</h2>
     <p class="lead">Все&nbsp;эфиры начинаются в&nbsp;17:00&nbsp;по&nbsp;Москве.</p>
@@ -479,6 +491,7 @@
 
 <!-- ===================== 6. УЗНАЁШЬ СЕБЯ ===================== -->
 <section id="you" class="dark">
+  <div class="garland" aria-hidden="true"></div>
   <div class="wrap">
     <h2>Узнаёшь себя?</h2>
     <p class="lead">Марафон для&nbsp;тебя, если хотя&nbsp;бы&nbsp;один пункт про&nbsp;тебя</p>
@@ -562,6 +575,7 @@
 
 <!-- ===================== 8. ТАРИФЫ ===================== -->
 <section id="plans" class="dark">
+  <div class="garland" aria-hidden="true"></div>
   <div class="wrap">
     <h2>Выбери формат участия</h2>
     <div class="plans">
@@ -725,6 +739,8 @@
 
 <!-- ===================== 12. ФИНАЛ ===================== -->
 <section class="final dark" id="final">
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <div class="garland" aria-hidden="true"></div>
   <div class="wrap">
     <div class="when grad-text">22&nbsp;декабря</div>
     <h2>Встретимся на&nbsp;первом эфире в&nbsp;17:00&nbsp;по&nbsp;Москве</h2>
@@ -862,6 +878,31 @@
   document.querySelectorAll('.gift video').forEach(v => {
     new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(()=>{}) : v.pause(); }, {threshold:.3}).observe(v);
   });
+
+  // Снег: падает только когда блок на экране; при «уменьшить движение» снежинки просто стоят
+  (function(){
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('canvas.snow').forEach(cv => {
+      const ctx = cv.getContext('2d'); let W, H, flakes = [], run = false, raf;
+      function size(){
+        const d = Math.min(devicePixelRatio || 1, 2);
+        W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d,0,0,d,0,0);
+        const n = Math.round(W * H / 9000);
+        flakes = Array.from({length: Math.min(n, 160)}, () => ({x: Math.random()*W, y: Math.random()*H, r: .8 + Math.random()*2.2, v: .25 + Math.random()*.7, a: Math.random()*6.28, o: .35 + Math.random()*.5}));
+      }
+      function draw(){
+        ctx.clearRect(0,0,W,H);
+        for (const f of flakes){
+          if (!still){ f.y += f.v; f.a += .01; f.x += Math.sin(f.a) * .3; if (f.y > H + 4){ f.y = -4; f.x = Math.random()*W; } }
+          ctx.globalAlpha = f.o; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = '#fff'; ctx.fill();
+        }
+        if (run && !still) raf = requestAnimationFrame(draw);
+      }
+      size(); draw();
+      addEventListener('resize', () => { size(); draw(); });
+      new IntersectionObserver(([e]) => { run = e.isIntersecting; cancelAnimationFrame(raf); if (run) draw(); }).observe(cv);
+    });
+  })();
 
   // Ленты крутятся только когда видны; скорость одинаковая на любом экране
   document.querySelectorAll('.marquee').forEach(m => {
