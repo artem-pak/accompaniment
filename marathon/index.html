@@ -794,12 +794,15 @@
     <p class="sum">Тариф «<span id="m-plan"></span>» · <b id="m-price"></b></p>
     <form id="pay-form" novalidate>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <label class="f"><span>Имя</span><input type="text" name="name" autocomplete="name" required></label>
+      <label class="f"><span>Электронная почта <i>— на&nbsp;неё придёт чек и&nbsp;доступ</i></span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+      <label class="f"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
       <label class="chk"><input type="checkbox" name="offer" required><span>Мне есть 18&nbsp;лет. Я&nbsp;ознакомлен(а) и&nbsp;согласен(на) с <a href="../docs/offer-marathon.html" target="_blank">Договором-офертой марафона</a>, включая порядок возврата, и&nbsp;принимаю <a href="../docs/terms.html" target="_blank">Пользовательское соглашение</a></span></label>
       <label class="chk"><input type="checkbox" name="pd" required><span>Даю <a href="../docs/consent.html" target="_blank">согласие на&nbsp;обработку персональных данных</a> на&nbsp;условиях <a href="../docs/privacy.html" target="_blank">Политики</a></span></label>
       <label class="chk"><input type="checkbox" name="ads"><span>Согласен(на) получать <a href="../docs/consent-ads.html" target="_blank">рекламные и&nbsp;информационные сообщения</a> <em>— необязательно</em></span></label>
       <p class="err" id="err" role="alert"></p>
       <button class="btn" type="submit" id="pay-btn">Перейти к&nbsp;оплате</button>
-      <p class="fine">Имя, почту и&nbsp;телефон ты&nbsp;укажешь один раз на&nbsp;странице оплаты GetPlatinum, туда&nbsp;же придёт кассовый чек. Оплата картой или&nbsp;через СБП. После оплаты придёт ссылка на&nbsp;закрытый канал марафона. Доход не&nbsp;гарантируется: результат зависит от&nbsp;твоих действий.</p>
+      <p class="fine">Данные сразу подставятся на&nbsp;странице оплаты GetPlatinum, вводить их&nbsp;заново не&nbsp;нужно. Оплата картой или&nbsp;через СБП. После оплаты придёт ссылка на&nbsp;закрытый канал марафона. Доход не&nbsp;гарантируется: результат зависит от&nbsp;твоих действий.</p>
     </form>
   </div>
 </div>
@@ -811,7 +814,8 @@
     "990":  "",
     "2990": ""
   };
-  // Запасной путь через посредника по API (tools/marathon-pay-worker.js). Пусто — не используется.
+  // Основной путь: посредник в Яндекс Облаке (tools/marathon-pay-yc), подставляет данные покупателя в оплату.
+  // Сюда вставляется адрес функции вида "https://functions.yandexcloud.net/d4e…"
   const PAY_API = "";
   // Заявки дублируются в ту же Google-таблицу, что и на страницах сопровождения
   const LEADS_URL = "https://script.google.com/macros/s/AKfycbw2cK2Ft41e00yN6pBgxbsYf9T7wutpScTg8iwdU9JLA2faThGg74oEWi28xpsg3IAS/exec";
@@ -833,7 +837,7 @@
     err.classList.remove('on');
     lastFocus = document.activeElement;
     modal.classList.add('on'); document.body.style.overflow = 'hidden';
-    setTimeout(() => f.offer.focus(), 50);
+    setTimeout(() => f.name.focus(), 50);
   }
   function closeModal(){
     modal.classList.remove('on'); document.body.style.overflow = '';
@@ -847,6 +851,9 @@
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const msgs = [];
+    if (!f.name.value.trim()) msgs.push('укажи имя');
+    if (!f.email.validity.valid || !f.email.value) msgs.push('проверь почту');
+    if (f.phone.value.replace(/\D/g,'').length < 10) msgs.push('проверь телефон');
     if (!f.offer.checked) msgs.push('прими условия оферты');
     if (!f.pd.checked) msgs.push('дай согласие на обработку данных');
     if (msgs.length) { err.textContent = 'Чтобы продолжить: ' + msgs.join(', ') + '.'; err.classList.add('on'); return; }
@@ -861,12 +868,14 @@
       page: location.pathname, docs: 'offer-marathon 15.12.2026', hp: ''};
     if (LEADS_URL) { try { fetch(LEADS_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(lead)}); } catch (_) {} }
 
-    if (PAY_LINKS[plan]) { const u = new URL(PAY_LINKS[plan]); u.searchParams.set('utm_content', consentId); payBtn.disabled = true; payBtn.textContent = 'Открываю оплату…'; setTimeout(() => { location.href = u.toString(); }, 350); return; }
-    if (!PAY_API) { err.innerHTML = 'Оплата откроется совсем скоро. Чтобы занять место прямо сейчас, ' + tgFallback; err.classList.add('on'); return; }
+    if (!PAY_API) {
+      if (PAY_LINKS[plan]) { const u = new URL(PAY_LINKS[plan]); u.searchParams.set('utm_content', consentId); payBtn.disabled = true; payBtn.textContent = 'Открываю оплату…'; setTimeout(() => { location.href = u.toString(); }, 350); return; }
+      err.innerHTML = 'Оплата откроется совсем скоро. Чтобы занять место прямо сейчас, ' + tgFallback; err.classList.add('on'); return; }
     payBtn.disabled = true; payBtn.textContent = 'Открываю оплату…';
     try {
-      const r = await fetch(PAY_API, {method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({plan, consent_id: consentId})});
+      // text/plain — чтобы браузер не делал лишний предварительный запрос к функции
+      const r = await fetch(PAY_API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({plan, consent_id: consentId, name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim()})});
       const data = await r.json();
       if (data.url) { location.href = data.url; return; }
       throw new Error(data.error || 'no url');
