@@ -915,24 +915,37 @@
   (function(){
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('canvas.snow').forEach(cv => {
-      const ctx = cv.getContext('2d'); let W, H, flakes = [], run = false, raf;
-      function size(){
-        const d = Math.min(devicePixelRatio || 1, 2);
-        W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d,0,0,d,0,0);
-        const n = Math.round(W * H / 9000);
-        flakes = Array.from({length: Math.min(n, 160)}, () => ({x: Math.random()*W, y: Math.random()*H, r: .8 + Math.random()*2.2, v: .25 + Math.random()*.7, a: Math.random()*6.28, o: .35 + Math.random()*.5}));
+      const ctx = cv.getContext('2d'); let W = 0, H = 0, flakes = [], run = false, raf, last = 0;
+      function make(n){
+        return Array.from({length: n}, () => ({x: Math.random()*W, y: Math.random()*H, r: .8 + Math.random()*1.8,
+          v: 10 + Math.random()*22, a: Math.random()*6.28, sw: .4 + Math.random()*.6, o: .3 + Math.random()*.45}));
       }
-      function draw(){
-        ctx.clearRect(0,0,W,H);
+      function size(){
+        const w = cv.clientWidth, h = cv.clientHeight;
+        // На телефоне высота меняется при прокрутке (адресная строка): снег не пересоздаём, только растягиваем холст
+        if (w === W && Math.abs(h - H) < 160 && flakes.length) { H = h; setCanvas(); return; }
+        W = w; H = h; setCanvas();
+        flakes = make(Math.min(Math.round(W * H / 11000), 110));
+      }
+      function setCanvas(){
+        const d = Math.min(devicePixelRatio || 1, 2);
+        cv.width = W * d; cv.height = H * d; ctx.setTransform(d,0,0,d,0,0);
+      }
+      function draw(t){
+        const dt = last ? Math.min((t - last) / 1000, .05) : 0; last = t;
+        ctx.clearRect(0,0,W,H); ctx.fillStyle = '#fff';
         for (const f of flakes){
-          if (!still){ f.y += f.v; f.a += .01; f.x += Math.sin(f.a) * .3; if (f.y > H + 4){ f.y = -4; f.x = Math.random()*W; } }
-          ctx.globalAlpha = f.o; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = '#fff'; ctx.fill();
+          if (!still){
+            f.y += f.v * dt; f.a += .8 * dt; f.x += Math.sin(f.a) * f.sw * 12 * dt;
+            if (f.y > H + 4){ f.y = -4; f.x = Math.random()*W; }
+          }
+          ctx.globalAlpha = f.o; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
         }
         if (run && !still) raf = requestAnimationFrame(draw);
       }
-      size(); draw();
-      addEventListener('resize', () => { size(); draw(); });
-      new IntersectionObserver(([e]) => { run = e.isIntersecting; cancelAnimationFrame(raf); if (run) draw(); }).observe(cv);
+      size(); draw(0);
+      let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); if (!run) draw(last); }, 150); });
+      new IntersectionObserver(([e]) => { run = e.isIntersecting; cancelAnimationFrame(raf); last = 0; if (run) raf = requestAnimationFrame(draw); }).observe(cv);
     });
   })();
 
