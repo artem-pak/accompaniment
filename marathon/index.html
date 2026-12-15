@@ -775,8 +775,13 @@
 </div>
 
 <script>
-  // ===== Оплата через посредника (Cloudflare Worker, код в tools/marathon-pay-worker.js) =====
-  // Сюда вставляется адрес воркера после его запуска, например "https://marathon-pay.<аккаунт>.workers.dev"
+  // ===== Оплата =====
+  // Ссылки на оплату из GetPlatinum (раздел «Предложения» → ссылка на оплату) для каждого тарифа
+  const PAY_LINKS = {
+    "990":  "",
+    "2990": ""
+  };
+  // Запасной путь через посредника по API (tools/marathon-pay-worker.js). Пусто — не используется.
   const PAY_API = "";
   // Заявки дублируются в ту же Google-таблицу, что и на страницах сопровождения
   const LEADS_URL = "https://script.google.com/macros/s/AKfycbw2cK2Ft41e00yN6pBgxbsYf9T7wutpScTg8iwdU9JLA2faThGg74oEWi28xpsg3IAS/exec";
@@ -824,6 +829,7 @@
       page: location.pathname, docs: 'offer-marathon 15.12.2026', hp: ''};
     if (LEADS_URL) { try { fetch(LEADS_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(lead)}); } catch (_) {} }
 
+    if (PAY_LINKS[plan]) { payBtn.disabled = true; payBtn.textContent = 'Открываю оплату…'; setTimeout(() => { location.href = PAY_LINKS[plan]; }, 350); return; }
     if (!PAY_API) { err.innerHTML = 'Заявка получена. Оплата откроется совсем скоро, а пока ' + tgFallback; err.classList.add('on'); return; }
     payBtn.disabled = true; payBtn.textContent = 'Открываю оплату…';
     try {
@@ -837,6 +843,9 @@
       payBtn.disabled = false; payBtn.textContent = 'Перейти к оплате';
     }
   });
+
+  // Если человек вернулся со страницы оплаты кнопкой «Назад», кнопка снова активна
+  addEventListener('pageshow', () => { payBtn.disabled = false; payBtn.textContent = 'Перейти к оплате'; });
 
   // Липкая кнопка: появляется после первого экрана, прячется на тарифах и в подвале
   (function(){
