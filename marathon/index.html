@@ -85,7 +85,9 @@
   .timer-time i{font-style:normal;font-size:11px;font-weight:500;color:rgba(255,255,255,.5);line-height:1}
   body.has-timer{padding-top:52px}
   html.has-timer{scroll-padding-top:52px}
-  @media (max-width:479px){.timer{gap:10px}.timer-label{font-size:12px;max-width:118px;gap:6px}.timer-label::before{width:6px;height:6px}.timer-time{gap:3px}.timer-time span{padding:5px 6px}.timer-time b{font-size:15px}.timer-time i{font-size:10px}}
+  .timer-label{white-space:nowrap}
+  @media (max-width:479px){.timer{gap:8px;padding:0 8px}.timer-label{font-size:12px;gap:5px;letter-spacing:-.02em}.timer-label::before{width:6px;height:6px}.timer-time{gap:3px}.timer-time span{padding:5px 5px;border-radius:8px}.timer-time b{font-size:14px}.timer-time i{font-size:9px}}
+  @media (max-width:359px){.timer-label{font-size:11px}.timer-label::before{display:none}}
 
   /* ---------- новогоднее: гирлянды и снег ---------- */
   .dark,.hero,.final{position:relative}
