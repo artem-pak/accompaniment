@@ -170,6 +170,51 @@
   @media (min-width:860px){.who{grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}.mate{padding:20px 20px 36px}.mate h3,.mate p,.mate-role{padding:0 14px}}
   .who .mate:first-child .mate-media{aspect-ratio:auto}
 
+  /* ---------- 6. автор: история карточками ---------- */
+  .bio{margin-top:40px;display:grid;gap:12px}
+  .bio-card{background:var(--card);border-radius:28px;padding:28px 26px;display:flex;flex-direction:column;gap:14px}
+  .bio-card p{font-size:clamp(17px,1.4vw,19px);line-height:1.5;color:var(--text)}
+  .bio-tag{align-self:flex-start;padding:7px 14px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:500;color:var(--ink)}
+  .bio-big{font-size:clamp(24px,2.3vw,30px)!important;line-height:1.2!important;font-weight:600;letter-spacing:-.035em;color:var(--ink)!important}
+  .winner{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;
+    background:var(--grad);color:#fff;font-size:clamp(20px,2vw,26px);font-weight:700;letter-spacing:-.02em}
+  .winner::before{content:"✓";font-weight:700}
+  .bio-quote{padding:12px 4px;font-size:clamp(24px,2.8vw,38px);line-height:1.28;font-weight:600;letter-spacing:-.035em;color:var(--ink)}
+  .bio-now{background:var(--dark);color:#fff}
+  .bio-now .bio-tag{background:#222;color:#fff}
+  .bio-now p{color:rgba(255,255,255,.75)}
+  .bio-now .bio-big{color:#fff!important}
+  .bio-now-text{display:flex;flex-direction:column;gap:14px}
+  .bio-money{margin-top:0;font-size:clamp(56px,8vw,112px);line-height:.95;font-weight:700;letter-spacing:-.06em;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .bio-money-cap{margin-top:8px;font-size:16px!important;color:rgba(255,255,255,.6)!important}
+  @media (min-width:960px){
+    .bio{grid-template-columns:repeat(3,1fr);gap:16px}
+    .bio-card{padding:36px 34px}
+    .bio-wide{grid-column:auto}
+    .bio-quote{grid-column:1/-1;display:flex;align-items:center;justify-content:center;padding:48px 12%}
+    .bio-now{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end;padding:44px 44px}
+  }
+
+  /* два фото из Екатеринбурга */
+  .bio-pics{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .bio-pics img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
+
+  /* карта с Костанаем: подпись-табличка рядом с меткой */
+  .bio-map{position:relative;margin:auto 0 0;border-radius:20px;overflow:hidden}
+  .bio-map img{display:block;width:100%;height:auto}
+  .map-label{position:absolute;left:calc(60% + 22px);top:calc(48% - 4px);transform:translateY(-50%);
+    display:flex;flex-direction:column;padding:8px 14px 9px;border-radius:14px;background:var(--dark);color:#fff;
+    box-shadow:0 6px 18px rgba(0,0,0,.18);white-space:nowrap}
+  .map-label::before{content:"";position:absolute;left:-6px;top:50%;width:12px;height:12px;background:var(--dark);transform:translateY(-50%) rotate(45deg);border-radius:2px}
+  .map-label b{font-size:16px;font-weight:700;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .map-label span{font-size:12px;color:rgba(255,255,255,.65)}
+  @media (max-width:639px){.map-label{left:calc(60% + 14px);padding:6px 10px 7px;border-radius:11px}.map-label b{font-size:14px}.map-label span{font-size:11px}}
+
+  .bio-quote{text-align:center}
+  .bio-big,.bio-quote{text-wrap:balance}
+  #who .who{grid-template-columns:1fr;max-width:560px;margin:40px auto 0}
+
   /* ---------- FAQ ---------- */
   .faq{margin:36px auto 0;display:grid;gap:10px;max-width:900px}
   .faq details{background:var(--card);border-radius:22px}
@@ -562,9 +607,47 @@
 </section>
 
 <!-- ===================== 10. КТО ПРОВОДИТ ===================== -->
-<section id="who" class="dark">
+<section id="who">
   <div class="wrap">
     <h2>Кто проводит марафон</h2>
+    <div class="bio">
+      <div class="bio-card">
+        <p class="bio-big">Меня зовут Артём&nbsp;Пак, мне&nbsp;24</p>
+        <p>Я&nbsp;из&nbsp;маленького города Костанай в&nbsp;Казахстане.</p>
+        <figure class="bio-map">
+          <img src="../kostanay-map.png" alt="Карта: Костанай на севере Казахстана" width="1020" height="598" loading="lazy">
+          <figcaption class="map-label"><b>Костанай</b><span>Казахстан</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="bio-card bio-wide">
+        <p class="bio-big">Зарабатываю в&nbsp;онлайне с&nbsp;17&nbsp;лет</p>
+        <p>За&nbsp;это время попробовал много направлений: услуги маркетинга, автоворонки, монтаж, дизайн, арбитраж, SMM и&nbsp;другие.</p>
+        <p>Но&nbsp;ни&nbsp;одно из&nbsp;них не&nbsp;дало мне&nbsp;жизнь, о&nbsp;которой я&nbsp;мечтал: со&nbsp;свободой и&nbsp;деньгами. Это дало только <b class="grad-text" style="font-weight:700">продюсирование</b>.</p>
+      </div>
+
+      <div class="bio-card">
+        <p class="bio-big">Всем этим занимался параллельно с&nbsp;учёбой на&nbsp;программиста в&nbsp;Екатеринбурге</p>
+        <p>Жил в&nbsp;маленькой съёмной однушке вместе с&nbsp;3&nbsp;друзьями.</p>
+        <div class="bio-pics">
+          <img src="../life/ekb1.jpg" alt="Артём в съёмной квартире в Екатеринбурге" loading="lazy" style="object-position:28% 50%">
+          <img src="../life/ekb2.jpg" alt="Артём в Екатеринбурге" loading="lazy">
+        </div>
+      </div>
+
+      <blockquote class="bio-quote bio-wide">Поэтому я&nbsp;не&nbsp;понимаю молодых ребят, которые говорят, что&nbsp;у&nbsp;них нет времени, сил, возможностей и&nbsp;мотивации работать</blockquote>
+
+      <div class="bio-card bio-now">
+        <div>
+          <div class="bio-money">500.000₽</div>
+          <p class="bio-money-cap">в&nbsp;среднем трачу в&nbsp;месяц на&nbsp;себя и&nbsp;девушку</p>
+        </div>
+        <div class="bio-now-text">
+          <p class="bio-big">Сейчас я&nbsp;живу на&nbsp;Бали в&nbsp;большой вилле с&nbsp;бассейном и&nbsp;постоянно путешествую</p>
+          <p>Остальное откладываю и&nbsp;инвестирую.</p>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="marquee" data-speed="50" aria-label="Фото Артёма">
     <div class="marquee-track">
@@ -596,13 +679,6 @@
   </div>
   <div class="wrap">
     <div class="who">
-      <article class="mate">
-        <h3>Артём Пак</h3>
-        <p class="mate-role">Ведёт все эфиры</p>
-        <p class="stat">Продюсер <span class="nb">онлайн-экспертов</span>: 15&nbsp;млн&nbsp;₽ лично заработал за&nbsp;16&nbsp;месяцев, а&nbsp;мои проекты сделали 80&nbsp;млн&nbsp;₽ выручки.</p>
-        <p>Мне 24, я&nbsp;из&nbsp;маленького города Костанай в&nbsp;Казахстане. Зарабатываю в&nbsp;онлайне с&nbsp;17&nbsp;лет: пробовал услуги маркетинга, автоворонки, монтаж, дизайн, арбитраж и&nbsp;SMM. <strong>Свободу и&nbsp;деньги мне дало только продюсирование</strong>.</p>
-        <p>Всем этим занимался параллельно с&nbsp;учёбой на&nbsp;программиста в&nbsp;Екатеринбурге и&nbsp;жил в&nbsp;съёмной однушке с&nbsp;тремя друзьями. <strong>Сейчас живу на&nbsp;Бали</strong> и&nbsp;постоянно путешествую.</p>
-      </article>
       <article class="mate">
         <div class="mate-media"><img src="../team/ilya-2.jpg" alt="Илья Краснянский" loading="lazy" decoding="async"></div>
         <h3>Илья Краснянский</h3>
