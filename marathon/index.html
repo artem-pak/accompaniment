@@ -51,7 +51,9 @@
   .hero{--h1:clamp(34px,8.6vw,64px);position:relative;overflow:hidden;border-radius:0 0 clamp(28px,4vw,56px) clamp(28px,4vw,56px);padding:24px 0 0;text-align:center}
   .badge{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#1b1b1b;border:1px solid #2c2c2c;font-size:15px;font-weight:600;color:#fff}
   .badge::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--grad)}
-  .start-date{display:table;margin:16px auto 0;padding:10px 26px;border-radius:999px;background:var(--grad);color:#fff;font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  .hero-title{text-transform:uppercase;font-size:clamp(46px,12.6vw,112px)!important;line-height:.95!important;font-weight:800!important;letter-spacing:-.03em!important;margin-top:22px!important}
+  .hero-sub{margin:18px auto 0;max-width:640px;font-size:clamp(20px,2.4vw,30px);line-height:1.2;font-weight:600;letter-spacing:-.02em;color:#fff}
+  .start-date{display:table;margin:8px auto 0;padding:10px 26px;border-radius:999px;background:var(--grad);color:#fff;font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
   .hero{padding:64px 0 56px}
   .hero h1{margin:28px auto 0;max-width:900px;font-size:var(--h1);line-height:1.02;font-weight:600;letter-spacing:-.05em}
   .by{margin-top:12px;font-size:clamp(18px,1.8vw,22px);font-weight:500;color:rgba(255,255,255,.7)}
@@ -312,9 +314,9 @@
   <canvas class="snow" aria-hidden="true"></canvas>
   <div class="garland" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="badge">Новогодний марафон</span>
     <p class="start-date">22&nbsp;декабря</p>
-    <h1><span class="nb">Демо-версия</span> <span class="grad-text">флагманского Сопровождения</span></h1>
+    <h1 class="hero-title">Новогодний <span class="grad-text">марафон</span></h1>
+    <p class="hero-sub"><span class="nb">Демо-версия</span> флагманского Сопровождения</p>
     <p class="by">от&nbsp;Артёма Пак</p>
     <p class="lead"><strong>Ты&nbsp;получишь обзор моей модели заработка от&nbsp;150.000₽ в&nbsp;месяц на&nbsp;продюсировании экспертов.</strong> Мне она приносит от&nbsp;500.000₽ каждый месяц, а&nbsp;за&nbsp;последние 2&nbsp;года больше 15&nbsp;млн&nbsp;₽</p>
     <div class="hero-stats">
