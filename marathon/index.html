@@ -105,6 +105,9 @@
   .marquee img{flex:none;height:220px;width:auto;border-radius:24px;object-fit:cover}
   .marquee .pay{height:170px;width:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:20px;background:#303030}
   .marquee .stu{height:130px;width:auto;border-radius:14px;object-fit:cover}
+  .marquee-pay4 .marquee-track+.marquee-track{margin-top:10px}
+  .marquee-pay4 .pay{height:130px;border-radius:16px}
+  @media (min-width:860px){.marquee-pay4 .pay{height:160px}}
   .marquee.off .marquee-track{animation-play-state:paused}
   @keyframes run{to{transform:translateX(calc(-50% - 6px))}}
   @media (min-width:640px){.marquee img{height:330px}.marquee .pay{height:240px}.marquee .stu{height:190px;border-radius:18px}.marquee-track+.marquee-track{margin-top:16px}}
@@ -410,7 +413,7 @@
   <div class="wrap">
     <h2>Так выглядят выплаты <span class="grad-text">моих проектов</span></h2>
   </div>
-  <div class="marquee" data-speed="60" aria-label="Скрины выплат">
+  <div class="marquee marquee-pay4" data-speed="45" aria-label="Скрины выплат">
     <div class="marquee-track">
       <img class="pay" src="../payouts/v01.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
       <img class="pay" src="../payouts/v03.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
@@ -438,6 +441,34 @@
       <img class="pay" src="../payouts/v08.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <img class="pay" src="../payouts/v10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <img class="pay" src="../payouts/v12.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    </div>
+    <div class="marquee-track">
+      <img class="pay" src="../payouts/v04.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v08.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v12.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v03.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v07.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v11.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v04.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v08.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v12.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v03.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v07.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v11.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    </div>
+    <div class="marquee-track rev">
+      <img class="pay" src="../payouts/v02.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v06.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v10.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v01.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v05.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v09.jpg" alt="Скрин выплаты с проекта" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v02.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v06.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v01.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v05.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="pay" src="../payouts/v09.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
