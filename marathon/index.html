@@ -128,6 +128,7 @@
   .day .points li{position:relative;padding-left:20px;font-size:clamp(16px,1.3vw,18px);line-height:1.45;color:rgba(255,255,255,.7)}
   .day .points li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--grad)}
   .day .points strong{color:#fff}
+  .bonus-plate .tier{display:table;margin-top:12px}
   .day .tier{align-self:flex-start;margin-top:16px;padding:6px 12px;border-radius:999px;border:1px solid #333;font-size:13px;color:rgba(255,255,255,.7)}
   .bonus-plate{margin-top:20px;background:#000;border:1px solid #2c2c2c;border-radius:20px;padding:18px 18px 18px 18px}
   .bonus-plate b{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--grad);color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
@@ -674,7 +675,7 @@
           <li>Как внедрить модель без&nbsp;ошибок</li>
           <li>Как вывести эксперта на&nbsp;<strong>1&nbsp;млн&nbsp;₽ продаж в&nbsp;месяц</strong> и&nbsp;получать <strong>30–50% чистой прибыли</strong></li>
         </ul>
-        <div class="bonus-plate"><b>🎁 Бонус</b><p>Мой метод по&nbsp;взлому рилсов: <strong>снимаешь 5&nbsp;рилсов один раз</strong> и&nbsp;каждый день получаешь заявки, просмотры и&nbsp;подписчиков.</p></div>
+        <div class="bonus-plate"><b>🎁 Бонус</b><p>Мой метод по&nbsp;взлому рилсов: <strong>снимаешь 5&nbsp;рилсов один раз</strong> и&nbsp;каждый день получаешь заявки, просмотры и&nbsp;подписчиков.</p><span class="tier">В&nbsp;тарифе за&nbsp;2.990₽</span></div>
       </li>
       <li class="day">
         <div class="day-when"><b>24&nbsp;декабря</b><span>четверг</span></div>
@@ -787,7 +788,6 @@
         <div class="cost">990₽</div>
         <ul>
           <li>3&nbsp;живых эфира 22, 23&nbsp;и&nbsp;24&nbsp;декабря</li>
-          <li>Бонус: мой метод по&nbsp;взлому рилсов</li>
           <li>Личная диагностика 1&nbsp;на&nbsp;1&nbsp;с&nbsp;Ильёй</li>
           <li>Скидка 50.000₽ на&nbsp;Сопровождение</li>
         </ul>
@@ -799,6 +799,7 @@
         <div class="cost">2.990₽</div>
         <ul>
           <li class="all">Всё&nbsp;из&nbsp;тарифа за&nbsp;990₽</li>
+          <li>Бонус: мой метод по&nbsp;взлому рилсов</li>
           <li>Записи всех эфиров</li>
           <li><span class="nb">ИИ-агент</span> для&nbsp;разбора эксперта: поймёшь, стоит&nbsp;ли&nbsp;с&nbsp;ним работать и&nbsp;что&nbsp;ему предложить</li>
           <li><span class="nb">ИИ-агент</span> для&nbsp;сценариев рилсов, обученный на&nbsp;1000 залетевших роликах</li>
@@ -930,7 +931,7 @@
         <p>К&nbsp;тому&nbsp;же&nbsp;продюсер чаще всего работает за&nbsp;процент от&nbsp;продаж, то есть за&nbsp;результат. Эксперт ничего не&nbsp;теряет, поэтому легко соглашается начать работу <strong>за&nbsp;20–50% от&nbsp;чистой прибыли</strong>.</p>
         <p>Эксперт с&nbsp;большим блогом для&nbsp;старта вообще не&nbsp;нужен. Достаточно работать с&nbsp;экспертом <strong>от&nbsp;5.000&nbsp;подписчиков</strong>: уже с&nbsp;ним можно получать продажи, а&nbsp;дальше наращивать объёмы. Как&nbsp;найти такого эксперта и&nbsp;дойти до&nbsp;первых денег, разберём на&nbsp;эфире 24&nbsp;декабря.</p></details>
       <details><summary><span>Чем тариф за&nbsp;990₽ отличается от&nbsp;тарифа за&nbsp;2.990₽?</span><i></i></summary>
-        <p>За&nbsp;990₽ ты&nbsp;получаешь 3&nbsp;живых эфира, личную диагностику и&nbsp;скидку 50.000₽ на&nbsp;Сопровождение. За&nbsp;2.990₽ к&nbsp;этому добавляются записи всех эфиров, два <span class="nb">ИИ-агента</span> и&nbsp;зум 26&nbsp;декабря, где я&nbsp;разбираю вопросы участников.</p></details>
+        <p>За&nbsp;990₽ ты&nbsp;получаешь 3&nbsp;живых эфира, личную диагностику и&nbsp;скидку 50.000₽ на&nbsp;Сопровождение. За&nbsp;2.990₽ к&nbsp;этому добавляются мой метод по&nbsp;взлому рилсов, записи всех эфиров, два <span class="nb">ИИ-агента</span> и&nbsp;зум 26&nbsp;декабря, где я&nbsp;разбираю вопросы участников.</p></details>
       <details><summary><span>На&nbsp;эфирах мне будут <span class="nb">что-то</span> впаривать?</span><i></i></summary>
         <p>Нет. Все&nbsp;эфиры про&nbsp;пользу: прогноз на&nbsp;2027&nbsp;год, моя модель на&nbsp;примере двух проектов и&nbsp;пошаговый план до&nbsp;первых денег.</p>
         <p>На&nbsp;третьем эфире я&nbsp;расскажу про&nbsp;Сопровождение. Если захочешь узнать больше, запишешься на&nbsp;диагностику. <strong>Покупать не&nbsp;обязательно.</strong></p></details>
@@ -1041,7 +1042,7 @@
     const consentId = 'c-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
     const lead = {tariff: 'Марафон: ' + PLANS[plan].name + ' (' + PLANS[plan].price + ')', consent_id: consentId,
       offer: f.offer.checked, pd: f.pd.checked, ads: f.ads.checked, at: new Date().toISOString(),
-      page: location.pathname, docs: 'offer-marathon 15.12.2026', hp: ''};
+      page: location.pathname, docs: 'offer-marathon 16.12.2026', hp: ''};
     if (LEADS_URL) { try { fetch(LEADS_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(lead)}); } catch (_) {} }
 
     if (PAY_LINKS[plan]) { const u = new URL(PAY_LINKS[plan]); u.searchParams.set('utm_content', consentId); payBtn.disabled = true; payBtn.textContent = 'Открываю оплату…'; setTimeout(() => { location.href = u.toString(); }, 350); return; }
