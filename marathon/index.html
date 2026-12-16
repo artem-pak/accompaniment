@@ -172,12 +172,24 @@
   .t-code{width:100%;height:12cqw;border-radius:1cqw;background:#fff repeating-linear-gradient(90deg,#1b1b1b 0 .5cqw,#fff .5cqw 1cqw,#1b1b1b 1cqw 1.3cqw,#fff 1.3cqw 2.2cqw,#1b1b1b 2.2cqw 3.1cqw,#fff 3.1cqw 3.6cqw) content-box;padding:1.2cqw 1.4cqw}
   .t-num{font-size:2.8cqw;font-weight:700;letter-spacing:.14em}
   @media (prefers-reduced-motion:reduce){.ticket::after{display:none}}
+  .gift-reels{container-type:inline-size;background:radial-gradient(120% 90% at 50% 120%,#2a0b10 0%,#111 62%)}
+  .reel{position:absolute;left:50%;top:44%;width:23cqw;aspect-ratio:9/16;margin:-20cqw 0 0 -11.5cqw;border-radius:3.4cqw;background:#1f1f1f;border:1px solid #3a3a3a;box-shadow:0 2cqw 4cqw rgba(0,0,0,.45);display:grid;place-items:center;transform-origin:50% 120%}
+  .reel::before{content:"";border-style:solid;border-width:2.6cqw 0 2.6cqw 4.2cqw;border-color:transparent transparent transparent #fff}
+  .reel b{position:absolute;left:0;right:0;bottom:2.4cqw;text-align:center;color:#fff;font-size:4.4cqw;font-weight:700}
+  .reel:nth-child(1){transform:translate(-27cqw,4cqw) rotate(-14deg)}
+  .reel:nth-child(2){transform:translate(-14cqw,1cqw) rotate(-7deg)}
+  .reel:nth-child(4){transform:translate(14cqw,1cqw) rotate(7deg)}
+  .reel:nth-child(5){transform:translate(27cqw,4cqw) rotate(14deg)}
+  .reel:nth-child(3){z-index:1;background:var(--grad);border-color:rgba(255,255,255,.45)}
+  .reel:nth-child(2),.reel:nth-child(4){background:#2c2c2c}
+  .reels-note{position:absolute;z-index:2;left:50%;bottom:5cqw;transform:translateX(-50%);white-space:nowrap;padding:1.8cqw 3.6cqw;border-radius:99px;background:#fff;color:#1b1b1b;font-size:3.5cqw;font-weight:700}
+  @media (min-width:860px){.gift.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:16px;padding-bottom:18px}}
   .gift-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
   .gift-media img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
   .gift h3{margin:22px 12px 0;font-size:clamp(24px,2.4vw,30px);line-height:1.15;font-weight:600;letter-spacing:-.03em}
   .gift .big{margin:22px 12px 0;font-size:clamp(48px,6vw,72px);line-height:1;font-weight:700;letter-spacing:-.05em}
   .gift p{margin:12px 12px 0;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:var(--text)}
-  .gift .in{margin:14px 12px 0;align-self:flex-start;padding:6px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:500;color:var(--ink)}
+  .gift .in{display:inline-block;margin:14px 12px 0;align-self:flex-start;padding:6px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:500;color:var(--ink)}
   .seats{margin:20px 12px 0}
   .seats-note{margin:0;font-size:14px;font-weight:600;color:var(--accent-ink)}
   .seats-bar{height:10px;border-radius:999px;background:var(--bg);overflow:hidden}
@@ -755,6 +767,17 @@
         <h3><span class="nb">ИИ-агент</span> для&nbsp;сценариев рилсов, которые приводят клиентов эксперту</h3>
         <p>Агент <strong>обучен на&nbsp;1000 залетевших роликах</strong>. Поможет по&nbsp;моим шаблонам собрать рилс, который приносит просмотры, подписчиков и&nbsp;заявки на&nbsp;продукт эксперта.</p>
         <span class="in">В&nbsp;тарифе за&nbsp;2.990₽</span>
+      </article>
+      <article class="gift wide">
+        <div class="gift-media gift-reels" role="img" aria-label="Пять рилсов, которые приносят заявки">
+          <span class="reel"><b>1</b></span><span class="reel"><b>2</b></span><span class="reel"><b>2027</b></span><span class="reel"><b>4</b></span><span class="reel"><b>5</b></span>
+          <span class="reels-note">5 рилсов → заявки каждый день</span>
+        </div>
+        <div>
+          <h3>Мой метод по&nbsp;взлому рилсов 2027</h3>
+          <p>Как <strong>один раз снять всего 5&nbsp;рилсов</strong> и&nbsp;каждый день получать заявки на&nbsp;продукт эксперта, просмотры и&nbsp;подписчиков.</p>
+          <span class="in">В&nbsp;тарифе за&nbsp;2.990₽</span>
+        </div>
       </article>
     </div>
   </div>
