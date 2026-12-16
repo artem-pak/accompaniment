@@ -140,11 +140,14 @@
   .gift-media{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#111}
   .gift-sale{display:grid;place-items:center;padding:22px;background:radial-gradient(120% 90% at 50% 120%,#2a0b10 0%,#111 62%)}
   .gift-sale{container-type:inline-size}
-  .ticket-wrap{position:relative;width:92cqw;aspect-ratio:1.85;transform:rotate(-4deg);filter:drop-shadow(0 4cqw 5cqw rgba(255,46,90,.35))}
+  .ticket-wrap{position:relative;width:86cqw;aspect-ratio:1.85;transform:rotate(-4deg);filter:drop-shadow(0 4cqw 5cqw rgba(255,46,90,.35))}
   .ticket,.ticket-back{position:absolute;inset:0;--x:72%;--r:3.2cqw;border-radius:3.6cqw;
     -webkit-mask:radial-gradient(circle var(--r) at var(--x) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--r) at var(--x) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
     mask:radial-gradient(circle var(--r) at var(--x) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--r) at var(--x) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
-  .ticket-back{background:#3a1a20;transform:rotate(8deg) translate(1cqw,1cqw)}
+  .ticket-back{background:var(--grad);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+  .ticket-back.b1{filter:brightness(.72);transform:rotate(6deg) translate(1.5cqw,.5cqw)}
+  .ticket-back.b2{filter:brightness(.48);transform:rotate(13deg) translate(2.5cqw,1.5cqw)}
+  .ticket-back.b3{filter:brightness(.32);transform:rotate(-7deg) translate(-1.5cqw,2.5cqw)}
   .ticket{overflow:hidden;display:grid;grid-template-columns:72% 28%;background:var(--grad);color:#fff;text-align:left}
   .ticket::before{content:"";position:absolute;inset:1.6cqw;border:1px solid rgba(255,255,255,.35);border-radius:2.4cqw;pointer-events:none}
   .ticket::after{content:"";position:absolute;top:-20%;bottom:-20%;width:22%;left:-40%;background:linear-gradient(90deg,#fff0,rgba(255,255,255,.45),#fff0);transform:skewX(-18deg);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
@@ -155,7 +158,7 @@
   .t-sum span{display:block;margin-top:1.4cqw;font-size:3.5cqw;font-weight:600}
   .t-date{align-self:flex-start;padding:1.2cqw 2.4cqw;border-radius:99px;background:#fff;color:#e8234f;font-size:2.8cqw;font-weight:700}
   .t-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5cqw 3cqw 4.6cqw 2cqw;background:rgba(0,0,0,.14);border-left:2px dashed rgba(255,255,255,.75)}
-  .t-stub i{font-style:normal;font-size:8cqw;line-height:1}
+  .t-label{font-size:2.7cqw;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-right:-.2em}
   .t-code{width:100%;height:12cqw;border-radius:1cqw;background:#fff repeating-linear-gradient(90deg,#1b1b1b 0 .5cqw,#fff .5cqw 1cqw,#1b1b1b 1cqw 1.3cqw,#fff 1.3cqw 2.2cqw,#1b1b1b 2.2cqw 3.1cqw,#fff 3.1cqw 3.6cqw) content-box;padding:1.2cqw 1.4cqw}
   .t-num{font-size:2.8cqw;font-weight:700;letter-spacing:.14em}
   @media (prefers-reduced-motion:reduce){.ticket::after{display:none}}
@@ -172,14 +175,17 @@
   .seats-cap{margin-top:8px;display:flex;justify-content:space-between;font-size:14px;font-weight:600}
   .seats-cap span:last-child{color:var(--accent-ink)}
   /* картинки-чаты с ИИ */
-  .chat{background:#0f0f0f;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px}
-  .msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.4}
-  .msg.me{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:6px}
-  .msg.ai{align-self:flex-start;background:#1f1f1f;color:rgba(255,255,255,.9);border-bottom-left-radius:6px}
-  .msg.ai b{color:#fff;font-weight:600}
-  .msg.ai p{margin:0;padding:0;font-size:14px;color:inherit}
+  .chat{background:#faf9f5;border:1px solid #e8e6dc;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:18px 16px 14px;color:#141413}
+  .msg{font-size:14px;line-height:1.45}
+  .msg.me{align-self:flex-end;max-width:88%;padding:10px 14px;border-radius:14px;background:#f0eee6}
+  .msg.ai{position:relative;padding-left:28px;font-family:"Tiempos Text",ui-serif,"Iowan Old Style",Charter,Georgia,serif;font-size:15px}
+  .msg.ai::before{content:"\273B";position:absolute;left:0;top:0;color:#d97757;font-size:19px;line-height:1.2}
+  .msg.ai b{color:#141413;font-weight:700}
+  .msg.ai p{margin:0;padding:0;font-size:15px;line-height:1.45;color:#141413}
   .msg.ai p+p{margin-top:5px}
-  @media (max-width:859px){.gift-media.chat{aspect-ratio:auto;min-height:220px;padding:28px 18px}}
+  .composer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-radius:18px;background:#fff;border:1px solid #e3e0d5;box-shadow:0 4px 16px rgba(20,20,19,.06);font-size:14px;color:#8a887f}
+  .composer i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#d97757;color:#fff;font-style:normal;font-size:17px;font-weight:700}
+  @media (max-width:859px){.gift-media.chat{aspect-ratio:auto;padding:20px 16px 14px}}
   @media (min-width:860px){.gifts{grid-template-columns:1fr 1fr;gap:16px}.gift{padding:18px 18px 34px}.gift h3,.gift .big,.gift p,.gift .in,.seats{margin-left:16px;margin-right:16px}}
 
   /* ---------- узнаёшь себя ---------- */
@@ -692,14 +698,16 @@
       <article class="gift">
         <div class="gift-media gift-sale" role="img" aria-label="Подарочная карта: скидка 50.000₽ на Сопровождение">
           <div class="ticket-wrap">
-            <div class="ticket-back"></div>
+            <div class="ticket-back b3"></div>
+            <div class="ticket-back b2"></div>
+            <div class="ticket-back b1"></div>
             <div class="ticket">
               <div class="t-main">
                 <span class="t-kicker">Подарочный билет</span>
                 <div class="t-sum"><b>−50.000₽</b><span>на&nbsp;Сопровождение Артёма&nbsp;Пак</span></div>
                 <span class="t-date">Зафиксировать 24&nbsp;декабря</span>
               </div>
-              <div class="t-stub"><i>🎁</i><span class="t-code"></span><span class="t-num">№&nbsp;2027</span></div>
+              <div class="t-stub"><span class="t-label">Подарок</span><span class="t-code"></span><span class="t-num">№&nbsp;2027</span></div>
             </div>
           </div>
         </div>
@@ -717,7 +725,8 @@
       <article class="gift">
         <div class="gift-media chat" aria-hidden="true">
           <div class="msg me">Разбери эксперта: instagram.com/…</div>
-          <div class="msg ai"><p><b>Работать:</b> да, стоит ✅</p><p><b>Что&nbsp;уже есть:</b> блог, аудитория, курс</p><p><b>Что&nbsp;предложить:</b> запуск через марафон</p></div>
+          <div class="msg ai"><p><b>Работать:</b> да, стоит</p><p><b>Что&nbsp;уже есть:</b> блог, аудитория, курс</p><p><b>Что&nbsp;предложить:</b> запуск через марафон</p></div>
+          <div class="composer">Напиши агенту…<i>↑</i></div>
         </div>
         <h3><span class="nb">ИИ-агент</span> для&nbsp;разбора эксперта: сразу поймёшь, стоит&nbsp;ли&nbsp;с&nbsp;ним работать</h3>
         <p>Мой агент, обученный на&nbsp;моих материалах. Подскажет, <strong>нужно&nbsp;ли&nbsp;работать с&nbsp;этим экспертом</strong>. Если да, разберёт его&nbsp;и&nbsp;опишет, что&nbsp;у&nbsp;эксперта уже есть и&nbsp;что&nbsp;ему предложить, чтобы он&nbsp;захотел работать с&nbsp;тобой.</p>
@@ -727,6 +736,7 @@
         <div class="gift-media chat" aria-hidden="true">
           <div class="msg me">Сценарий рилса для&nbsp;нутрициолога</div>
           <div class="msg ai"><p><b>Хук:</b> «3&nbsp;продукта, которые ты&nbsp;ешь каждый день…»</p><p><b>Сцены:</b> 4&nbsp;кадра на&nbsp;30&nbsp;секунд</p><p><b>Призыв:</b> написать слово в&nbsp;директ</p></div>
+          <div class="composer">Напиши агенту…<i>↑</i></div>
         </div>
         <h3><span class="nb">ИИ-агент</span> для&nbsp;сценариев рилсов, которые приводят клиентов эксперту</h3>
         <p>Агент <strong>обучен на&nbsp;1000 залетевших роликах</strong>. Поможет по&nbsp;моим шаблонам собрать рилс, который приносит просмотры, подписчиков и&nbsp;заявки на&nbsp;продукт эксперта.</p>
