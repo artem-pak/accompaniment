@@ -124,6 +124,10 @@
   .day-when span{font-size:15px;color:rgba(255,255,255,.6)}
   .day h3{margin-top:18px;font-size:clamp(22px,2.2vw,28px);line-height:1.15;font-weight:600;letter-spacing:-.03em;color:#fff}
   .day p{margin-top:12px;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:rgba(255,255,255,.7)}
+  .day .points{list-style:none;margin-top:14px;display:grid;gap:10px}
+  .day .points li{position:relative;padding-left:20px;font-size:clamp(16px,1.3vw,18px);line-height:1.45;color:rgba(255,255,255,.7)}
+  .day .points li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--grad)}
+  .day .points strong{color:#fff}
   .day .tier{align-self:flex-start;margin-top:16px;padding:6px 12px;border-radius:999px;border:1px solid #333;font-size:13px;color:rgba(255,255,255,.7)}
   .bonus-plate{margin-top:20px;background:#000;border:1px solid #2c2c2c;border-radius:20px;padding:18px 18px 18px 18px}
   .bonus-plate b{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--grad);color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
@@ -136,18 +140,25 @@
   .gift-media{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#111}
   .gift-sale{display:grid;place-items:center;padding:22px;background:radial-gradient(120% 90% at 50% 120%,#2a0b10 0%,#111 62%)}
   .gift-sale{container-type:inline-size}
-  .gcard-wrap{position:relative;width:74cqw;aspect-ratio:1.586}
-  .gcard,.gcard-back{position:absolute;inset:0;border-radius:4.5cqw}
-  .gcard-back{background:#1f1f1f;border:1px solid #2e2e2e;transform:rotate(7deg) translate(3cqw,1cqw)}
-  .gcard{overflow:hidden;background:var(--grad);transform:rotate(-4deg);box-shadow:0 18px 40px rgba(0,0,0,.5);color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:space-between;padding:5cqw 5.5cqw}
-  .gcard::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 45%);pointer-events:none}
-  .gcard-ribbon-v{position:absolute;top:0;bottom:0;right:17%;width:5cqw;background:rgba(255,255,255,.2)}
-  .gcard-ribbon-h{position:absolute;left:0;right:0;top:30%;height:5cqw;background:rgba(255,255,255,.2)}
-  .gcard-top{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:3.4cqw;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-  .gcard-top span{font-size:6cqw;letter-spacing:0}
-  .gcard-bottom{position:relative;display:flex;flex-direction:column;gap:1.2cqw}
-  .gcard-bottom b{font-size:13cqw;line-height:.95;font-weight:700;letter-spacing:-.05em}
-  .gcard-bottom span{font-size:3.6cqw;font-weight:500;opacity:.92}
+  .ticket-wrap{position:relative;width:92cqw;aspect-ratio:1.85;transform:rotate(-4deg);filter:drop-shadow(0 4cqw 5cqw rgba(255,46,90,.35))}
+  .ticket,.ticket-back{position:absolute;inset:0;--x:72%;--r:3.2cqw;border-radius:3.6cqw;
+    -webkit-mask:radial-gradient(circle var(--r) at var(--x) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--r) at var(--x) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+    mask:radial-gradient(circle var(--r) at var(--x) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--r) at var(--x) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+  .ticket-back{background:#3a1a20;transform:rotate(8deg) translate(1cqw,1cqw)}
+  .ticket{overflow:hidden;display:grid;grid-template-columns:72% 28%;background:var(--grad);color:#fff;text-align:left}
+  .ticket::before{content:"";position:absolute;inset:1.6cqw;border:1px solid rgba(255,255,255,.35);border-radius:2.4cqw;pointer-events:none}
+  .ticket::after{content:"";position:absolute;top:-20%;bottom:-20%;width:22%;left:-40%;background:linear-gradient(90deg,#fff0,rgba(255,255,255,.45),#fff0);transform:skewX(-18deg);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+  @keyframes shine{0%,55%{left:-40%}90%,100%{left:125%}}
+  .t-main{display:flex;flex-direction:column;justify-content:space-between;padding:5cqw 3cqw 4.6cqw 5.4cqw;min-width:0;white-space:nowrap}
+  .t-kicker{font-size:2.9cqw;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+  .t-sum b{display:block;font-size:13cqw;line-height:.95;font-weight:800;letter-spacing:-.055em;text-shadow:0 .6cqw 1.6cqw rgba(120,0,30,.35)}
+  .t-sum span{display:block;margin-top:1.4cqw;font-size:3.5cqw;font-weight:600}
+  .t-date{align-self:flex-start;padding:1.2cqw 2.4cqw;border-radius:99px;background:#fff;color:#e8234f;font-size:2.8cqw;font-weight:700}
+  .t-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5cqw 3cqw 4.6cqw 2cqw;background:rgba(0,0,0,.14);border-left:2px dashed rgba(255,255,255,.75)}
+  .t-stub i{font-style:normal;font-size:8cqw;line-height:1}
+  .t-code{width:100%;height:12cqw;border-radius:1cqw;background:#fff repeating-linear-gradient(90deg,#1b1b1b 0 .5cqw,#fff .5cqw 1cqw,#1b1b1b 1cqw 1.3cqw,#fff 1.3cqw 2.2cqw,#1b1b1b 2.2cqw 3.1cqw,#fff 3.1cqw 3.6cqw) content-box;padding:1.2cqw 1.4cqw}
+  .t-num{font-size:2.8cqw;font-weight:700;letter-spacing:.14em}
+  @media (prefers-reduced-motion:reduce){.ticket::after{display:none}}
   .gift-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
   .gift-media img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
   .gift h3{margin:22px 12px 0;font-size:clamp(24px,2.4vw,30px);line-height:1.15;font-weight:600;letter-spacing:-.03em}
@@ -628,24 +639,44 @@
       <li class="day">
         <div class="day-when"><b>22&nbsp;декабря</b><span>вторник</span></div>
         <h3>Прогноз, что&nbsp;будет с&nbsp;продюсированием в&nbsp;2027&nbsp;году</h3>
-        <p>Почему этот год будет праймовым для&nbsp;всех продюсеров. Самые важные фишки, лайфхаки и&nbsp;секреты, которые я&nbsp;собрал за&nbsp;5&nbsp;лет продюсирования и&nbsp;благодаря которым очень быстро вырос до&nbsp;того, что&nbsp;имею сейчас. И&nbsp;что&nbsp;нужно знать будущему продюсеру заранее, чтобы <strong>получать 150.000₽ каждый месяц</strong>.</p>
+        <ul class="points">
+          <li>Почему этот год будет праймовым для&nbsp;продюсеров</li>
+          <li>Главные фишки и&nbsp;лайфхаки за&nbsp;5&nbsp;лет продюсирования</li>
+          <li>Секреты, благодаря которым я&nbsp;быстро вырос</li>
+          <li>Что&nbsp;знать заранее, чтобы <strong>получать 150.000₽ каждый месяц</strong></li>
+        </ul>
       </li>
       <li class="day">
         <div class="day-when"><b>23&nbsp;декабря</b><span>среда</span></div>
         <h3>Моя отработанная на&nbsp;десятках проектов модель продюсирования</h3>
-        <p><strong>Разберём два моих проекта изнутри</strong>, чтобы ты&nbsp;понял, с&nbsp;какими проектами стоит работать в&nbsp;2027&nbsp;году, а&nbsp;с&nbsp;какими нет. И&nbsp;как&nbsp;внедрить эту модель в&nbsp;свои будущие проекты на&nbsp;высшем уровне и&nbsp;без&nbsp;ошибок, чтобы она приносила твоему эксперту <strong>от&nbsp;1&nbsp;млн&nbsp;₽ продаж в&nbsp;месяц</strong>, а&nbsp;ты&nbsp;получал <strong>30–50% чистой прибыли</strong>.</p>
-        <div class="bonus-plate"><b>🎁 Бонус</b><p>Мой метод по&nbsp;взлому рилсов. <strong>Как&nbsp;один раз снять всего 5&nbsp;рилсов</strong> и&nbsp;каждый день получать заявки на&nbsp;продукт эксперта, просмотры и&nbsp;подписчиков.</p></div>
+        <ul class="points">
+          <li>Разбор двух моих проектов изнутри</li>
+          <li>С&nbsp;какими проектами работать в&nbsp;2027, а&nbsp;с&nbsp;какими нет</li>
+          <li>Как внедрить модель без&nbsp;ошибок</li>
+          <li>Как вывести эксперта на&nbsp;<strong>1&nbsp;млн&nbsp;₽ продаж в&nbsp;месяц</strong> и&nbsp;получать <strong>30–50% чистой прибыли</strong></li>
+        </ul>
+        <div class="bonus-plate"><b>🎁 Бонус</b><p>Мой метод по&nbsp;взлому рилсов: <strong>снимаешь 5&nbsp;рилсов один раз</strong> и&nbsp;каждый день получаешь заявки, просмотры и&nbsp;подписчиков.</p></div>
       </li>
       <li class="day">
         <div class="day-when"><b>24&nbsp;декабря</b><span>четверг</span></div>
         <h3>Как&nbsp;за&nbsp;неделю найти первый проект и&nbsp;дойти до&nbsp;первых денег</h3>
-        <p><strong>Пошаговый план, как&nbsp;найти эксперта</strong> и&nbsp;дойти до&nbsp;первых продаж у&nbsp;эксперта и&nbsp;до&nbsp;первых денег. И&nbsp;как&nbsp;мы&nbsp;проходим этот путь вместе с&nbsp;учениками в&nbsp;Сопровождении.</p>
-        <div class="bonus-plate"><b>🎁 Бонус</b><p>Новогодняя скидка для&nbsp;участников. В&nbsp;этот день ты&nbsp;сможешь <strong>зафиксировать за&nbsp;собой скидку 50.000₽</strong> на&nbsp;моё Сопровождение.</p></div>
+        <ul class="points">
+          <li>Как найти эксперта</li>
+          <li>Как дойти до&nbsp;первых продаж у&nbsp;эксперта</li>
+          <li>Как получить свои первые деньги</li>
+          <li>Как мы&nbsp;проходим этот путь с&nbsp;учениками в&nbsp;<strong>Сопровождении</strong></li>
+        </ul>
+        <div class="bonus-plate"><b>🎁 Бонус</b><p>Новогодняя скидка для&nbsp;участников: в&nbsp;этот день можно <strong>зафиксировать скидку 50.000₽</strong> на&nbsp;Сопровождение.</p></div>
       </li>
       <li class="day">
         <div class="day-when"><b>26&nbsp;декабря</b><span>суббота</span></div>
         <h3>Разборы участников и&nbsp;ответы на&nbsp;вопросы</h3>
-        <p>Вживую разбираю все вопросы каждого участника: как&nbsp;тебе, исходя из&nbsp;нынешней ситуации в&nbsp;жизни, зайти в&nbsp;продюсирование и&nbsp;выйти на&nbsp;первые ощутимые результаты. По&nbsp;итогу каждый участник выйдет <strong>с&nbsp;конкретным планом</strong>, что&nbsp;и&nbsp;как&nbsp;делать, чтобы освоить продюсирование.</p>
+        <ul class="points">
+          <li>Вживую отвечаю на&nbsp;вопросы каждого участника</li>
+          <li>Разбираю, как тебе зайти в&nbsp;продюсирование из&nbsp;твоей ситуации</li>
+          <li>Как выйти на&nbsp;первые ощутимые результаты</li>
+          <li>На&nbsp;выходе у&nbsp;каждого <strong>конкретный план действий</strong></li>
+        </ul>
         <span class="tier">В&nbsp;тарифе за&nbsp;2.990₽</span>
       </li>
     </ol>
@@ -660,15 +691,15 @@
     <div class="gifts">
       <article class="gift">
         <div class="gift-media gift-sale" role="img" aria-label="Подарочная карта: скидка 50.000₽ на Сопровождение">
-          <div class="gcard-wrap">
-            <div class="gcard-back"></div>
-            <div class="gcard">
-              <span class="gcard-ribbon-v"></span><span class="gcard-ribbon-h"></span>
-              <span class="gcard-top">Подарок участнику <span>🎁</span></span>
-              <div class="gcard-bottom">
-                <b>−50.000₽</b>
-                <span>на&nbsp;Сопровождение Артёма&nbsp;Пак</span>
+          <div class="ticket-wrap">
+            <div class="ticket-back"></div>
+            <div class="ticket">
+              <div class="t-main">
+                <span class="t-kicker">Подарочный билет</span>
+                <div class="t-sum"><b>−50.000₽</b><span>на&nbsp;Сопровождение Артёма&nbsp;Пак</span></div>
+                <span class="t-date">Зафиксировать 24&nbsp;декабря</span>
               </div>
+              <div class="t-stub"><i>🎁</i><span class="t-code"></span><span class="t-num">№&nbsp;2027</span></div>
             </div>
           </div>
         </div>
