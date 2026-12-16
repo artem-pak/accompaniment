@@ -139,6 +139,12 @@
   .gift{background:var(--card);border-radius:28px;padding:10px 14px 30px;display:flex;flex-direction:column;min-width:0}
   .gift{position:relative;overflow:hidden}
   .gift::after{content:"Подарок";position:absolute;z-index:3;top:26px;right:-44px;width:168px;transform:rotate(45deg);padding:8px 0;text-align:center;background:var(--grad);color:#fff;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 16px rgba(255,46,90,.35),inset 0 0 0 2px #ff5a55,inset 0 0 0 3px rgba(255,255,255,.55);pointer-events:none}
+  .gift{background:#111;border:1px solid #262626;color:#fff}
+  .gift h3,.gift .big,.gift strong,.gift .seats-note{color:#fff}
+  #gifts .gift p{color:rgba(255,255,255,.72)}
+  #gifts .gift .seats-note{color:#fff}
+  #gifts .gift .in{background:transparent;border:1px solid #333;color:rgba(255,255,255,.75)}
+  .gift-sale{border:1px solid #262626}
   .gift-media{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#111}
   .gift-sale{display:grid;place-items:center;padding:22px;background:radial-gradient(120% 90% at 50% 120%,#2a0b10 0%,#111 62%)}
   .gift-sale{container-type:inline-size}
@@ -191,6 +197,14 @@
   @media (min-width:860px){.gift-media.chat{aspect-ratio:auto;min-height:440px}}
   .composer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-radius:18px;background:#fff;border:1px solid #e3e0d5;box-shadow:0 4px 16px rgba(20,20,19,.06);font-size:14px;color:#8a887f}
   .composer i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#d97757;color:#fff;font-style:normal;font-size:17px;font-weight:700}
+  .gift-media.chat{background:#262624;border-color:#3a3a37;color:#faf9f5}
+  #gifts .gift .msg.ai p{color:#faf9f5}
+  #gifts .gift .msg.ai .think{color:#9c9a92}
+  .gift-media .msg.me{background:#141413;color:#faf9f5}
+  .gift-media .msg.ai b,.gift-media .msg.ai p{color:#faf9f5}
+  .gift-media .msg.ai .think{color:#9c9a92}
+  .gift-media .msg.ai .quote{background:#30302e;border-color:#43423e}
+  .gift-media .composer{background:#30302e;border-color:#43423e;box-shadow:none;color:#9c9a92}
   @media (max-width:859px){.gift-media.chat{aspect-ratio:auto;padding:66px 16px 14px}}
   @media (min-width:860px){.gifts{grid-template-columns:1fr 1fr;gap:16px}.gift{padding:18px 18px 34px}.gift h3,.gift .big,.gift p,.gift .in,.seats{margin-left:16px;margin-right:16px}}
 
