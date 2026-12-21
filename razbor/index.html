@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Разбор нашей модели продюсирования — Артём Пак</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#efefef;--card:#fff;--ink:#0b0b0b;--text:#4a4a4a;--muted:#666;--line:#e2e2e2;--accent:#ff3b3b;--accent-ink:#e0182d;
+    --grad:linear-gradient(90deg,#ff2e7a 0%,#ff3b3b 50%,#ff7a2e 100%)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg)}
+  body{font-family:"Inter Tight",system-ui,-apple-system,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .hero{background:#000;color:#fff;border-radius:0 0 32px 32px;padding:20px 0 40px}
+  .pills{display:flex;flex-wrap:nowrap;gap:.45em;font-size:min(15px,calc((100vw - 32px) / var(--pills-em,32)))}
+  .pill{background:#1c1c1e;border-radius:999px;padding:.72em 1em;font-size:1em;color:rgba(255,255,255,.65);line-height:1.25;white-space:nowrap}
+  .pill b{margin-left:.25em;font-size:1em;color:#fff;font-weight:600}
+  .by{margin-top:32px;display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.72);font-size:17px}
+  .by img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:#222}
+  .by b{display:block;color:#fff;font-weight:600}
+  h1{margin-top:32px;font-size:clamp(34px,6vw,64px);line-height:1.02;font-weight:600;letter-spacing:-.05em;text-wrap:balance}
+  .tariff{display:inline-block;margin-top:18px;padding:10px 18px;border-radius:999px;background:var(--grad);font-weight:700;font-size:16px;letter-spacing:.01em}
+  .lead{margin-top:16px;max-width:640px;font-size:clamp(17px,1.6vw,20px);color:rgba(255,255,255,.72);text-wrap:pretty}
+
+  .main{display:grid;gap:12px;margin-top:16px}
+  .card{background:var(--card);border-radius:28px;padding:26px 22px}
+  h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;font-weight:600;letter-spacing:-.04em}
+  .inc{margin-top:18px;list-style:none;display:grid;gap:0}
+  .inc li{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:2px}
+  .inc li:first-child{border-top:0;padding-top:4px}
+  .inc b{font-size:18px;font-weight:600;letter-spacing:-.02em}
+  .inc span{font-size:15px;color:var(--text)}
+  .inc li.plus{border:0;margin-bottom:8px;padding:16px 18px;border-radius:18px;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;border:2px solid transparent}
+  .inc li.plus-sep{border:0;padding:10px 0 2px}
+  .inc li.plus-sep b{font-size:15px;color:var(--text);font-weight:600}
+  .dates{margin-top:18px;padding:16px;border-radius:18px;background:var(--bg);font-size:15px;color:var(--text)}
+  .dates b{color:var(--ink);font-weight:600}
+
+  .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .price-v{font-size:clamp(36px,4.4vw,52px);font-weight:700;letter-spacing:-.05em;line-height:1}
+  .price-n{margin-top:8px;font-size:14px;color:var(--muted)}
+  form{margin-top:22px;display:grid;gap:12px}
+  label.f span{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+  label.f span i{font-style:normal;color:var(--muted);font-weight:400}
+  input[type=text],input[type=email],input[type=tel]{width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fafafa;color:var(--ink);outline:none;transition:border-color .15s}
+  input:focus{border-color:var(--ink);background:#fff}
+  input:user-invalid{border-color:var(--accent)}
+  .chk{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:14px;line-height:1.45;color:var(--text);cursor:pointer}
+  .chk input{width:20px;height:20px;margin-top:1px;accent-color:var(--accent-ink);cursor:pointer}
+  .chk a{color:var(--ink);text-underline-offset:2px}
+  .chk em{font-style:normal;color:var(--muted)}
+  .side{display:grid;gap:12px;align-content:start}
+  .bonus{display:grid;gap:8px;font-size:14px;line-height:1.45;color:var(--text);padding:22px}
+  .bonus[hidden]{display:none}
+  .bonus b{font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+  .bonus strong{font-weight:700;color:var(--ink)}
+  .bonus ul{list-style:none;display:grid;gap:6px}
+  .bonus li{padding-left:14px;position:relative}
+  .bonus li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--grad)}
+  .err{display:none;font-size:14px;color:var(--accent-ink);font-weight:500}
+  .err.on{display:block}
+  .btn{margin-top:6px;width:100%;border:0;cursor:pointer;font:inherit;font-size:18px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:#fff;background:var(--grad);border-radius:20px;padding:22px 20px;transition:transform .15s,filter .15s}
+  .btn:hover{filter:brightness(1.05)} .btn:active{transform:scale(.99)}
+  .fine{font-size:13px;line-height:1.5;color:var(--muted)}
+  .fine a{color:var(--text)}
+
+  footer{margin-top:40px;background:#000;color:#fff;padding:40px 0 48px;border-radius:32px 32px 0 0}
+  .f-name{font-size:22px;font-weight:600;letter-spacing:-.03em}
+  .f-name span{display:block;font-size:15px;font-weight:400;color:rgba(255,255,255,.6);margin-top:4px;letter-spacing:0}
+  .f-tg{margin-top:14px;font-size:15px;color:rgba(255,255,255,.75)}
+  .f-bottom{margin-top:24px;padding-top:24px;border-top:1px solid #222;display:grid;gap:8px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.5)}
+  .f-bottom a,.f-tg a{text-decoration:underline;text-underline-offset:3px}
+  .f-bottom a:hover{color:#fff}
+
+  @media (min-width:900px){
+    .hero{padding:28px 0 56px}
+    .pills{gap:10px;font-size:15px}
+    .pill{padding:13px 20px}
+    .main{grid-template-columns:1fr 440px;gap:16px;align-items:start;margin-top:20px}
+    .card{padding:36px 34px}
+    .side{position:sticky;top:16px;gap:16px}
+  }
+
+  .vwrap{margin-top:16px}
+  .video{position:relative;padding-top:56.25%;width:100%;border-radius:24px;overflow:hidden;background:#000}
+  .video iframe{position:absolute;width:100%;height:100%;top:0;left:0;border:0}
+  .cta{margin-top:16px;display:block;text-align:center;text-decoration:none}
+  @media (min-width:900px){.vwrap{max-width:860px;margin:24px auto 0}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Разбор нашей модели продюсирования <span class="grad-text">перед разбором</span></h1>
+  </div>
+</header>
+
+<main class="wrap vwrap">
+  <section class="card">
+    <div style="position: relative; padding-top: 60.4%; width: 100%"><iframe src="https://kinescope.io/embed/edHHGR81gHNevfk2DWfZfn" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen style="position: absolute; width: 100%; height: 100%; top: 0; left: 0;"></iframe></div>
+    <a class="btn cta" href="https://t.me/m/MK4LW5hbZjEy" target="_blank" rel="noopener">Попасть на разбор</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-name">Артём Пак<span>Сопровождение по&nbsp;продюсированию</span></div>
+    <div class="f-tg">Написать мне в&nbsp;Telegram: <a href="https://t.me/andzen200" target="_blank" rel="noopener">@andzen200</a></div>
+    <div class="f-bottom">
+      <p>Результаты и&nbsp;сроки у&nbsp;каждого свои и&nbsp;зависят от&nbsp;твоих действий. Суммы дохода на&nbsp;странице&nbsp;— примеры и&nbsp;ориентир, а&nbsp;не&nbsp;гарантия заработка.</p>
+      <p>Услуги оказывает ИП&nbsp;Нижевясова Анна Станиславовна · ИНН 690503942107 · ОГРНИП 321695200039136 · <a href="mailto:mg.ananizh@gmail.com">mg.ananizh@gmail.com</a></p>
+      <p><a href="../docs/offer.html">Договор-оферта</a> · <a href="../docs/offer-prilozhenie-2.html">Приложение №&nbsp;2 к&nbsp;оферте</a> · <a href="../docs/privacy.html">Политика обработки персональных данных</a> · <a href="../docs/terms.html">Пользовательское соглашение</a> · <a href="../docs/consent.html">Согласие на&nbsp;обработку данных</a> · <a href="../docs/consent-ads.html">Согласие на&nbsp;рассылки</a></p>
+      <p>* Instagram принадлежит компании Meta, признанной экстремистской организацией и&nbsp;запрещённой в&nbsp;РФ.</p>
+      <p>© 2026</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
